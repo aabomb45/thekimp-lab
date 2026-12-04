@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>헷징: 가격이 움직여도 괜찮은 이유 · THE김프 노트</title>
+<meta name="description" content="김프매매의 구조와 데이터를 공부하는 THE김프 Lab">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<script>
+(function(){const t=localStorage.getItem('lab-theme');if(t)document.documentElement.dataset.theme=t;})();
+</script><style>
+:root{
+  --bg:#fcfcfc; --card:#fff; --soft:#f5f5f7; --line:#e7e7ea; --text:#1c1c1e; --sub:#6b6b73; --faint:#9a9aa2;
+  --pri:#6c5ce7; --pri-soft:#efedfc; --pri-text:#5b4bd6;
+  --up:#1f9d55; --up-soft:#e8f6ee; --down:#d9443a; --kakao:#fee500; --kakao-soft:#fffbe0; --kakao-line:#f3e48a; --kakao-text:#7a6000;
+  --logo:#10b981; --tag:#ff5c8a; --lock:#e0a100;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111114; --card:#1a1a1f; --soft:#22222a; --line:#2e2e37; --text:#ececf1; --sub:#a3a3ad; --faint:#74747e;
+  --pri:#8b7ff0; --pri-soft:#2a2645; --pri-text:#a89ff5; --up:#3fbf75; --up-soft:#16291f; --down:#ef6a60; --kakao-soft:#2d2a14; --kakao-line:#5a5120; --kakao-text:#e5c84a;
+}}
+:root[data-theme="dark"]{
+  --bg:#111114; --card:#1a1a1f; --soft:#22222a; --line:#2e2e37; --text:#ececf1; --sub:#a3a3ad; --faint:#74747e;
+  --pri:#8b7ff0; --pri-soft:#2a2645; --pri-text:#a89ff5; --up:#3fbf75; --up-soft:#16291f; --down:#ef6a60; --kakao-soft:#2d2a14; --kakao-line:#5a5120; --kakao-text:#e5c84a;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.up{color:var(--up)} .down{color:var(--down)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.muted{color:var(--sub)} .small{font-size:13px} .tiny{font-size:12px}
+.num{font-variant-numeric:tabular-nums}
+
+/* 시세바 + 헤더 */
+.ticker{border-bottom:1px solid var(--line);font-size:13px;color:var(--sub)}
+.ticker .wrap{display:flex;gap:22px;height:36px;align-items:center;overflow:hidden;white-space:nowrap}
+.ticker b{color:var(--text);font-weight:600}
+header.top{border-bottom:1px solid var(--line);background:var(--card)}
+header.top .wrap{display:flex;align-items:center;height:56px;gap:28px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px}
+.logo i{display:grid;place-items:center;width:30px;height:30px;background:var(--logo);color:#062;font-style:normal;font-size:10px;line-height:1;font-weight:900;border-radius:3px;text-align:center}
+nav.menu{display:flex;gap:4px}
+nav.menu a{padding:7px 14px;border-radius:8px;font-size:14px;color:var(--sub)}
+nav.menu a.on{background:var(--soft);color:var(--text);font-weight:600}
+.login{margin-left:auto;border:1px solid var(--line);padding:6px 14px;border-radius:8px;font-size:14px;white-space:nowrap}
+
+/* 공통 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;padding:9px 16px;font-weight:600;font-size:14px;white-space:nowrap}
+.btn.pri{background:var(--pri);color:#fff}
+.btn.kakao{background:var(--kakao);color:#191600}
+.pw{font-family:ui-monospace,monospace;background:var(--card);border:1px solid var(--kakao-line);padding:1px 8px;border-radius:6px;font-weight:700}
+.av{width:44px;height:44px;border-radius:50%;flex:0 0 auto;background:var(--soft);object-fit:cover}
+.kk-ico{width:44px;height:44px;border-radius:50%;flex:0 0 auto;background:var(--kakao);display:grid;place-items:center;font-size:22px}
+.badge{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--sub);white-space:nowrap}
+.badge.live{background:var(--up-soft);color:var(--up)}
+
+/* 피드백 번호표 */
+.tag{position:relative}
+.tag::before{content:attr(data-tag);position:absolute;top:-10px;left:-10px;z-index:5;background:var(--tag);color:#fff;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+body.no-tags .tag::before{display:none}
+
+/* 비공개 후보 */
+.lock{outline:2px dashed var(--lock);outline-offset:2px;border-radius:4px}
+body.hide-lock .lock{display:none!important}
+.toc details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:8px;padding:5px 10px;border-radius:6px;color:var(--sub);font-size:13px}
+.toc details summary::-webkit-details-marker{display:none}
+.toc details summary:hover{background:var(--soft)}
+.toc details ul{margin:0 0 4px 12px}
+.toc .badge1{font-size:10px;font-weight:800;color:#fff;background:var(--up);border-radius:5px;padding:0 5px;margin-right:4px}
+.jr-top{margin-bottom:12px} .jr-top h1{margin:2px 0 4px;font-size:24px;letter-spacing:-.4px;text-wrap:balance} .jr-top p{margin:0;font-size:13.5px;color:var(--sub)}
+.realjr img{display:block;width:100%;height:auto}
+.jr-acct{margin-top:8px;font-size:13px;color:var(--sub)} .jr-acct b{color:var(--text)}
+
+main{padding:20px 0 120px}
+
+/* ===== P1 카드형 ===== */
+.welA{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin-bottom:16px}
+.logcard{padding:14px 18px;background:linear-gradient(180deg,var(--up-soft),var(--card) 75%);display:flex;flex-direction:column;gap:10px}
+.logcard .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.logcard .hd b{font-size:15px}
+.live{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--up);white-space:nowrap}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--up);box-shadow:0 0 0 3px var(--up-soft)}
+.two.three{gap:0;grid-template-columns:.8fr 1fr 1fr;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.two.three>div{border:0;border-radius:0;min-width:0}
+.two.three>div+div{border-left:1px solid var(--line)}
+.two.three .st .v{color:var(--text)} .two.three .st .w{color:var(--sub);font-weight:600;font-size:12px}
+.cap{display:inline-flex;align-items:baseline;gap:3px;padding:2px 10px;border-radius:999px;background:var(--up);color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
+.cap em{font-style:normal;font-size:17px;font-weight:900;letter-spacing:-.3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.two .l{font-size:12px;color:var(--sub);font-weight:600}
+.two .v{font-size:24px;font-weight:800;letter-spacing:-.5px;line-height:1.2}
+.two .w{font-size:14px;font-weight:700}
+.two .d{font-size:11px;color:var(--faint);margin-top:2px}
+.logcard .go{font-size:13px;font-weight:700;color:var(--up);margin-left:auto;white-space:nowrap}
+.guides{display:flex;flex-direction:column;gap:12px}
+.gcard{display:flex;gap:14px;align-items:center;padding:14px 16px;flex:1;transition:border-color .15s}
+.gcard:hover{border-color:var(--pri)}
+.gcard .t{font-weight:800;font-size:15px}
+.gcard .s{font-size:13px;color:var(--sub)}
+.gcard .arr{margin-left:auto;font-size:18px;color:var(--pri-text);font-weight:800}
+.gcard.kk{background:var(--kakao-soft);border-color:var(--kakao-line)}
+.gcard.kk .arr{color:var(--kakao-text)}
+
+/* ===== P1 한 줄 띠 ===== */
+.welB{display:flex;align-items:stretch;gap:0;margin-bottom:16px}
+.welB .seg1{display:flex;align-items:center;gap:14px;padding:10px 16px;background:var(--up-soft);flex-wrap:wrap;border-radius:15px 0 0 15px}
+@media (max-width:900px){.welB .seg1{border-radius:15px 15px 0 0}}
+.welB .seg1 .lb{font-weight:800;font-size:14px;white-space:nowrap}
+.welB .seg1 .it{font-size:13px;white-space:nowrap}
+.welB .seg1 .it b{font-size:15px}
+.welB .seg2{display:flex;align-items:center;gap:8px;padding:8px 12px;margin-left:auto;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:700;white-space:nowrap}
+.chip img,.chip .kk-ico{width:26px;height:26px;font-size:13px}
+.chip.kk{background:var(--kakao-soft);border-color:var(--kakao-line)}
+
+/* 히어로·표 (기존 화면) */
+.hero{padding:22px 22px 16px}
+.hero h1{margin:0;font-size:30px;font-weight:900;color:var(--pri-text);letter-spacing:-1px}
+.hero .lead{font-weight:700;font-size:16px;margin:6px 0 2px}
+.amount{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 10px 10px 18px;margin-top:14px;background:var(--soft)}
+.amount input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:15px;color:var(--text);outline:none}
+.hint{display:flex;gap:6px;align-items:center;margin-top:10px;font-size:13px;color:var(--sub);flex-wrap:wrap}
+.hint .ins{color:var(--pri-text);font-weight:600;border-bottom:1px dashed var(--pri)}
+.tools{display:flex;gap:10px;align-items:center;margin:16px 0 10px;flex-wrap:wrap}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-size:13px}
+.tbl{overflow-x:auto}
+table.coins{width:100%;border-collapse:collapse;min-width:640px}
+table.coins th{font-size:13px;color:var(--sub);font-weight:600;text-align:right;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.coins th:first-child,table.coins td:first-child{text-align:left}
+table.coins td{text-align:right;padding:11px 14px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;font-size:14px}
+table.coins td .s{display:block;font-size:12px;color:var(--sub)}
+.coin{display:flex;gap:10px;align-items:center}
+.coin i{width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;color:var(--sub)}
+.qchip{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--pri-soft);color:var(--pri-text);font-size:11px;font-weight:800;margin-left:4px;border:0;vertical-align:1px;padding:0}
+.pop{position:absolute;z-index:30;width:270px;padding:14px;font-size:13px;text-align:left;font-weight:400;color:var(--text);box-shadow:0 10px 30px rgba(0,0,0,.15);display:none;white-space:normal}
+.pop.open{display:block}
+.pop a{display:inline-block;margin-top:8px;color:var(--pri-text);font-weight:700}
+
+/* ===== 인사이트 ===== */
+.ins-grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px}
+aside.toc{position:sticky;top:12px;align-self:start;font-size:14px;max-height:calc(100vh - 24px);overflow:auto;padding:2px 4px 2px 2px}
+.grp-h{display:flex;align-items:center;gap:6px;width:100%;text-align:left;border:0;background:none;padding:8px 6px;font-weight:800;font-size:14px;border-radius:8px}
+.grp-h:hover{background:var(--soft)}
+.toc ul{list-style:none;margin:0 0 8px;padding:0 0 0 12px;border-left:1px solid var(--line);margin-left:10px}
+.toc li a{display:flex;justify-content:space-between;gap:8px;padding:5px 10px;border-radius:6px;color:var(--sub);font-size:13px}
+.toc li a:hover,.toc li a.on{background:var(--pri-soft);color:var(--pri-text)}
+.toc li a .r{font-weight:700;font-variant-numeric:tabular-nums}
+.toc .more{border:0;background:none;color:var(--faint);font-size:12px;padding:4px 10px}
+.toc .sepl{margin:16px 0 4px;padding:0 6px;font-size:12px;color:var(--faint);font-weight:800}
+.part>button{width:100%;text-align:left;border:0;background:none;padding:6px;font-weight:700;display:flex;gap:6px;align-items:center;font-size:13.5px;border-radius:8px}
+.part>button:hover{background:var(--soft)}
+.part>button::before{content:"▸";transition:transform .15s;color:var(--faint)}
+.part.open>button::before{transform:rotate(90deg)}
+.part ul{display:none} .part.open ul{display:block}
+.toc .soon{font-style:normal;color:var(--faint);font-size:11px;white-space:nowrap}
+.kakao-mini{margin-top:16px;padding:12px;border-radius:12px;background:var(--kakao-soft);border:1px solid var(--kakao-line);font-size:13px}
+
+/* 운용일지 (실제 화면 구성 그대로) */
+.jr-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.jr-h h1{margin:4px 0 2px;font-size:26px;letter-spacing:-.5px}
+.crumb{font-size:13px;color:var(--sub)}
+.sec{padding:18px 20px;margin-top:14px}
+.sec h3{margin:0 0 12px;font-size:16px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sec h3 .muted{font-weight:400}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi{background:var(--soft);border-radius:12px;padding:14px 16px}
+.kpi .l{font-size:12px;color:var(--sub);font-weight:600}
+.kpi .v{font-size:24px;font-weight:800;letter-spacing:-.3px;line-height:1.25}
+.kpi .s{font-size:12px;color:var(--sub)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cell{background:var(--soft);border-radius:10px;padding:11px 13px}
+.cell .l{font-size:12px;color:var(--sub)} .cell .v{font-size:17px;font-weight:800} .cell .s{font-size:11px;color:var(--faint)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:170px;padding:10px 4px 0;border-bottom:1px solid var(--line);position:relative}
+.bars .zero{position:absolute;left:0;right:0;border-top:1px dashed var(--line)}
+.bar{flex:1;height:100%;position:relative;border:0;background:none;padding:0}
+.bar .fill{position:absolute;left:50%;transform:translateX(-50%);width:60%;max-width:46px;border-radius:6px 6px 0 0;background:var(--up);opacity:.5}
+.bar.neg .fill{background:var(--down);border-radius:0 0 6px 6px}
+.bar.sel .fill,.bar:hover .fill{opacity:1}
+.bar.sel{background:var(--soft);border-radius:8px}
+.bar .val{position:absolute;left:0;right:0;text-align:center;font-size:12px;font-weight:700}
+.bar.est .fill{background-image:repeating-linear-gradient(45deg,transparent 0 4px,rgba(255,255,255,.4) 4px 8px)}
+.bar-labels{display:flex;gap:10px;padding:6px 4px 0}
+.bar-labels span{flex:1;text-align:center;font-size:12px;color:var(--sub)}
+.segsm{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:12px}
+.segsm button{border:0;background:none;padding:4px 10px} .segsm button.on{background:var(--soft);font-weight:700}
+table.hist{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
+table.hist th{color:var(--sub);font-weight:600;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.hist td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.hist th:first-child,table.hist td:first-child{text-align:left}
+table.hist tr.tot td{font-weight:800;background:var(--soft)}
+table.hist tr.sel td{background:var(--pri-soft)}
+table.hist tr.clk{cursor:pointer}
+.morebtn{display:block;width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:9px;font-size:13px;color:var(--pri-text);font-weight:700}
+.daily{display:flex;align-items:center;gap:3px;height:90px;margin-top:6px;border-bottom:1px dashed var(--line);position:relative}
+.daily span{flex:1;position:relative;height:100%}
+.daily span i{position:absolute;left:0;right:0;background:var(--up);border-radius:2px}
+.daily span.neg i{background:var(--down)}
+.daily span.fut i{background:var(--line)}
+.daily .empty{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--faint)}
+.cta-band{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px 18px;margin-top:14px;background:var(--kakao-soft);border:1px solid var(--kakao-line);border-radius:14px}
+.disc{margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--soft);font-size:12px;color:var(--sub);line-height:1.6}
+
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;margin:34px 0 12px}
+.sec-h h2{margin:0;font-size:20px}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.book{padding:16px;display:flex;flex-direction:column;gap:4px}
+.book .no{font-size:12px;font-weight:800;color:var(--pri-text)}
+.book h3{margin:0;font-size:16px}
+.book p{margin:0;font-size:13px;color:var(--sub)}
+.book .cnt{margin-top:auto;padding-top:8px;font-size:12px;color:var(--faint)}
+.book.grpA{border-top:3px solid var(--pri)}
+
+/* ===== 글 보기 ===== */
+.post{padding:28px 32px;max-width:780px}
+.art-grid{display:grid;grid-template-columns:240px minmax(0,1fr) 210px;gap:24px;align-items:start}
+.art-grid .post{max-width:none;grid-column:2;grid-row:1/3;min-width:0}
+.art-grid .art-toc{grid-column:1;grid-row:1/3}
+.art-grid .qtoc{grid-column:3;grid-row:1;position:sticky;top:12px}
+.qtoc summary{list-style:none;font-size:12px;font-weight:800;color:var(--sub);margin-bottom:8px;cursor:pointer}
+.qtoc summary::-webkit-details-marker{display:none}
+.qtoc a{display:block;padding:6px 10px;border-left:2px solid var(--line);color:var(--sub);font-size:13px;line-height:1.45}
+.qtoc a b{color:var(--pri-text);margin-right:4px}
+.qtoc a.on{border-color:var(--pri);color:var(--text);font-weight:700;background:var(--pri-soft)}
+.toc a.on{background:var(--pri-soft);color:var(--pri-text)}
+@media (max-width:1180px){
+  .art-grid{grid-template-columns:240px minmax(0,1fr)}
+  .art-grid .qtoc{grid-column:2;grid-row:1;position:static;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .art-grid .qtoc summary{margin:0} .art-grid .qtoc summary::after{content:" ▾"}
+  .art-grid .qtoc details[open] summary{margin-bottom:8px}
+  .art-grid .post{grid-row:2}
+  .art-grid .art-toc{grid-row:1/3}
+}
+@media (max-width:900px){
+  .art-grid{grid-template-columns:minmax(0,1fr)}
+  .art-grid .art-toc,.art-grid .qtoc,.art-grid .post{grid-column:1;grid-row:auto}
+}
+.post h1{font-size:28px;margin:6px 0 6px;letter-spacing:-.5px}
+.post .lead{color:var(--sub);margin:0}
+.byline{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--sub);margin:14px 0 8px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.byline img{width:24px;height:24px;border-radius:50%}
+.byline b{color:var(--text)}
+.ans{margin:12px 0 0}
+.ans .who{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:var(--sub);margin:0 0 2px;padding:2px 9px 2px 3px;background:var(--soft);border-radius:999px}
+.ans .who img{width:20px;height:20px;border-radius:50%}
+.ans .it{display:flex;gap:10px;padding:5px 0}
+.ans .it .n{font-size:12px;font-weight:800;color:var(--pri-text);min-width:28px;padding-top:2px}
+.calc{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:14px;margin:6px 0}
+.react{margin:10px 0 0;font-size:14px;color:var(--sub)}
+/* 물음 모양 4가지 */
+.q{margin:30px 0 10px}
+.q h2{margin:0;font-size:18px;line-height:1.45}
+.q.v0 .lab{font-size:12px;font-weight:800;color:var(--pri-text);margin-bottom:2px}
+.q.v0{background:var(--pri-soft);border-radius:14px;padding:14px 18px}
+.q.v1{display:flex;gap:12px;align-items:flex-start}
+.q.v1 .lab{font-size:12px;font-weight:800;color:var(--pri-text);display:flex;align-items:center;gap:6px;margin-bottom:2px}
+.q.v1 .lab .nb{background:var(--pri);color:#fff;border-radius:6px;padding:0 6px;font-size:11px}
+.q.v1 .box{background:var(--pri-soft);border-radius:4px 14px 14px 14px;padding:10px 16px;flex:1}
+.q.v2{border-bottom:2px solid var(--text);padding-bottom:8px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:baseline}
+.q.v2 .qn{font-size:28px;font-weight:900;color:var(--pri-text);line-height:1}
+.q.v2 h2::after{content:"";display:block;clear:both}
+.q.v2 h2 img{float:right;width:32px;height:32px;margin:-4px 0 4px 12px}
+.q h2{text-wrap:pretty}
+.q.v3{display:flex;gap:12px;align-items:flex-start}
+.q.v3 .bub{background:var(--pri-soft);border-radius:4px 18px 18px 18px;padding:12px 18px;position:relative}
+.q.v3 .nm{font-size:12px;font-weight:800;color:var(--sub);margin-bottom:4px}
+.sumbox{border:2px solid var(--pri);border-radius:14px;padding:16px 18px;margin-top:28px}
+
+/* 목업 패널 */
+.mock{position:fixed;left:16px;bottom:16px;z-index:40;width:310px;max-height:calc(100vh - 32px);overflow:auto;padding:14px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.mock h5{margin:0 0 6px;font-size:13px;display:flex;justify-content:space-between}
+.mock h5 button{border:0;background:none;color:var(--sub)}
+.mock .grp{margin:10px 0 4px;font-weight:700;font-size:12px;color:var(--sub)}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 9px;font-size:12px}
+.seg button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.mock.min .body{display:none}
+.mock .note{margin-top:10px;font-size:12px;color:var(--sub);line-height:1.5}
+.mock [data-for]{display:none} .mock[data-view="premium"] [data-for~="premium"],.mock[data-view="insight"] [data-for~="insight"],.mock[data-view="article"] [data-for~="article"]{display:block}
+
+@media (max-width:900px){
+  .welA{grid-template-columns:1fr}
+  .ins-grid{grid-template-columns:minmax(0,1fr)}
+  aside.toc{position:static;max-height:none;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card)}
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .shelf{grid-template-columns:1fr 1fr}
+  nav.menu a{padding:7px 9px}
+  .post{padding:20px 18px}
+  .welB{flex-direction:column}
+  .welB .seg2{margin-left:0}
+}
+.bnav{display:none}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.38);z-index:50;display:none}
+.sheet{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-height:78vh;overflow:auto;background:var(--card);border-radius:20px;z-index:51;padding:10px 14px 14px;box-shadow:0 -8px 30px rgba(0,0,0,.22);display:none}
+body.sheet-open .sheet,body.sheet-open .sheet-bg{display:block}
+.sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px}
+.sheet h4{margin:0 0 4px;font-size:16px}
+.sh-sec{display:flex;align-items:center;gap:8px;margin:14px 0 8px;font-size:12px;font-weight:800;color:var(--pri-text)}
+.sh-sec span{background:var(--pri-soft);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.sh-sec::after{content:"";flex:1;border-top:1px solid var(--line)}
+.sh-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sh-tile{display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:12px;background:var(--soft);font-size:13.5px;font-weight:600;color:var(--text);border:0;width:100%;text-align:left}
+.sh-tile .r{margin-left:auto;font-size:12px;font-weight:700}
+.sh-tile.on{outline:2px solid var(--pri);outline-offset:-2px}
+.sh-part{border-radius:12px;background:var(--soft);margin-bottom:8px}
+.sh-part>button{width:100%;display:flex;align-items:center;gap:10px;border:0;background:none;padding:12px;font-size:14px;font-weight:700;text-align:left;color:var(--text)}
+.sh-part>button .no{font-size:11px;font-weight:800;color:var(--pri-text);background:var(--card);border-radius:6px;padding:2px 6px}
+.sh-part>button::after{content:"▾";margin-left:auto;color:var(--faint);transition:transform .15s}
+.sh-part.open>button::after{transform:rotate(180deg)}
+.sh-part ul{list-style:none;margin:0;padding:0 12px 10px 14px;display:none}
+.sh-part.open ul{display:block}
+.sh-part li a{display:flex;justify-content:space-between;gap:8px;padding:7px 0;font-size:13px;color:var(--sub);border-top:1px solid var(--line)}
+.sh-part li a .soon{font-size:11px;color:var(--faint);white-space:nowrap;font-style:normal}
+.sh-kk{display:block;margin-top:12px;padding:11px 12px;border-radius:12px;background:var(--kakao-soft);border:1px solid var(--kakao-line);font-size:13px;color:var(--text)}
+@media (max-width:560px){
+  nav.menu{display:none}
+  .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+  .bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--sub)}
+  .bnav a.on{color:var(--pri-text);font-weight:700}
+  .bnav i{font-style:normal;font-size:17px;line-height:1.2}
+  aside.toc{display:none}
+  .sheet{bottom:calc(66px + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 140px)} body.sheet-open .bnav{z-index:52}
+  main{padding-bottom:150px}
+  .mock{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+  .two.three>div{padding:8px 9px} .two.three .w{font-size:12px}
+  .jr-top h1{font-size:20px}
+  header.top .wrap{gap:12px} .logo span{display:none}
+  nav.menu{gap:0} nav.menu a{white-space:nowrap;padding:6px 7px;font-size:13px}
+  .login{padding:5px 10px;font-size:13px}
+  .hero h1{font-size:24px}
+  .two .v{font-size:22px}
+  .kpis{grid-template-columns:1fr}
+  .shelf{grid-template-columns:1fr}
+  .ans{padding-left:0} .ans .who{margin-left:0} .react{margin-left:0}
+  .mock{left:8px;width:calc(100% - 16px);max-height:55vh}
+  .ticker .wrap{gap:14px}
+  .welA{gap:8px} .logcard{padding:12px 14px;gap:8px} .logcard .hd b{font-size:14px}
+  .two{gap:8px} .two>div{padding:8px 12px} .two .v{font-size:20px} .two .w{font-size:13px}
+  .guides{gap:8px} .gcard{padding:10px 12px;gap:10px} .gcard .av,.gcard .kk-ico{width:36px;height:36px;font-size:18px}
+  .gcard .t{font-size:14px} .gcard .s{font-size:12px}
+  .post{padding:16px 14px} .ans .it{gap:8px} .mock.min{padding:8px 12px} .mock.min h5{margin:0}
+  .post h1{font-size:23px}
+  .q.v2{column-gap:7px} .q.v2 .qn{font-size:20px}
+  .q.v2 h2{font-size:16.5px;line-height:1.5} .q.v2 h2 img{width:26px;height:26px;margin:-1px 0 2px 8px}
+  .logcard .hd b{flex-basis:100%} .logcard .go{font-size:12.5px}
+}
+
+.post p{margin:0 0 6px}
+.post a{color:var(--pri-text);text-decoration:underline;text-underline-offset:2px}
+.ans .it>div{min-width:0;flex:1}
+.ans .it .calc{display:block}
+.post figure{margin:8px 0;overflow-x:auto}
+.post table{border-collapse:collapse;font-size:14px;min-width:100%}
+.post th,.post td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.post th{color:var(--sub);font-weight:600;font-size:13px;white-space:nowrap}
+.post caption{caption-side:bottom;text-align:left;font-size:12px;color:var(--sub);padding-top:6px}
+.post figure img{max-width:100%;border-radius:10px;border:1px solid var(--line)}
+.post figcaption{font-size:12px;color:var(--sub);margin-top:4px}
+.post ul.md{margin:4px 0 6px;padding-left:1.2em}
+.post blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid var(--line);color:var(--sub)}
+.sumbox ul{margin:8px 0 0;padding-left:1.2em;font-size:14px;color:var(--sub)}
+/* 김찌 반응: 옛 초안처럼 얼굴을 붙이고 말풍선으로 살짝 띄운다(성훈 11-29) */
+.post .react{display:flex;align-items:flex-start;gap:8px;margin:14px 0 0;color:var(--text)}
+.post .react img{width:28px;height:28px;border-radius:50%;flex:0 0 auto}
+.post .react .bub{background:var(--kakao-soft);border:1px solid var(--kakao-line);border-radius:4px 14px 14px 14px;padding:7px 13px;font-size:14px;line-height:1.5}
+.post .react .bub b{display:block;font-size:11.5px;font-weight:800;color:var(--kakao-text);margin-bottom:1px}
+/* 이전·다음 장 버튼: 옛 초안 원복(성훈 11-29) */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.pager a{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:15px;text-decoration:none;color:var(--text)}
+.pager a small{font-weight:500;font-size:12.5px;color:var(--sub)}
+.pager a.next{text-align:right;grid-column:2}
+.pager a:hover{border-color:var(--pri)}
+/* 준비 중 화면(공개본, 성훈 12-02) */
+.soonbox{margin:22px 0 6px;padding:26px 22px;border:1px dashed var(--line);border-radius:14px;text-align:center}
+.soonbox .ic{font-size:30px}
+.soonbox h2{font-size:18px;margin:8px 0 6px}
+.soonbox p{color:var(--sub);font-size:14.5px;margin:0 0 4px}
+.soonbox .go{display:flex;flex-direction:column;gap:8px;margin-top:16px;align-items:center}
+.soonbox .go a{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:700;font-size:14.5px;text-decoration:none;color:var(--text)}
+.soonbox .go a:hover{border-color:var(--pri)}
+.soonbox .go small{color:var(--sub);font-weight:500;margin-right:6px}
+li.soon-only span{color:var(--sub);font-size:13px}
+@media (max-width:560px){.pager{grid-template-columns:1fr}.pager a.next{grid-column:1}}
+
+:root{--pri:#6a4fd8;--pri-soft:#f0edfd;--pri-text:#5a3fd0;--up:#d6453b;--down:#2f6fd6;--band:#16a34a;
+--inv:#1d2030;--inv-head:#252939;--inv-line:#3a3f55;--inv-fg:#f3f3f8;--inv-sub:#b4b8cc;--inv-acc:#c7bcff}
+:root[data-theme="dark"]{--pri:#9a88f5;--pri-soft:#2a2645;--pri-text:#b3a6fa;--up:#ef7d72;--down:#7aa7ef;--band:#4ade80;
+--inv:#262a3c;--inv-head:#2c3146;--inv-line:#454b66}
+html{scroll-padding-top:110px}
+a{color:inherit;text-decoration:none}
+.lab-top{position:sticky;top:0;z-index:40;background:var(--card);border-bottom:1px solid var(--line)}
+.lab-top .wrap{display:flex;align-items:center;height:57px;gap:26px}
+.lab-logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;letter-spacing:-.3px;white-space:nowrap}
+.lab-logo img{width:30px;height:30px}
+.lab-logo i{font-style:italic;font-weight:800;color:var(--pri-text);font-size:17px;margin-left:-3px}
+.lab-nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.lab-nav a{padding:7px 11px;border-radius:8px;font-size:14px;font-weight:600;color:var(--sub);white-space:nowrap}
+.lab-nav a:hover{color:var(--text);background:var(--soft)}
+.lab-nav a.on{color:var(--text);font-weight:800}
+.lab-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.lab-search{position:relative}
+.lab-search input{width:210px;height:36px;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:0 12px 0 32px;font:inherit;font-size:13.5px;color:var(--text)}
+.lab-search input:focus{outline:2px solid var(--pri);outline-offset:-1px;background:var(--card)}
+.lab-search::before{content:"⌕";position:absolute;left:11px;top:6px;color:var(--faint);font-size:17px}
+.lab-search .res{position:absolute;top:42px;right:0;width:340px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.12);padding:6px;display:none;max-height:60vh;overflow:auto}
+.lab-search .res.on{display:block}
+.lab-search .res a{display:block;padding:8px 10px;border-radius:8px;font-size:14px}
+.lab-search .res a small{display:block;color:var(--sub);font-size:12px;margin-top:2px}
+.lab-search .res a:hover{background:var(--soft)}
+.icon-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-size:16px}
+.go-kimp{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;background:var(--pri);color:#fff;font-weight:700;font-size:13.5px;white-space:nowrap}
+.go-kimp:hover{filter:brightness(1.08)}
+.lab-tick{border-bottom:1px solid var(--line);background:var(--card)}
+.lab-tick .wrap{display:flex;gap:26px;height:38px;align-items:center;overflow-x:auto;white-space:nowrap;font-size:13px;scrollbar-width:none}
+.lab-tick b{font-weight:700;font-variant-numeric:tabular-nums}
+.lab-tick .k{color:var(--sub);margin-right:6px}
+.lab-tick .asof{margin-left:auto;color:var(--faint);font-size:12px}
+.up{color:var(--up)}.down{color:var(--down)}
+main.lab{padding:26px 0 60px}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin:38px 0 14px}
+.sec-h h2{margin:0;font-size:21px;letter-spacing:-.4px}
+.sec-h a{font-size:13px;color:var(--sub);margin-left:auto}
+.sec-h a:hover{color:var(--pri-text)}
+.sec-h p{margin:0;color:var(--sub);font-size:13.5px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.box h3{margin:0;font-size:16px;display:flex;align-items:center;gap:6px}
+.box h3 a{font-size:15px;color:var(--faint)}
+.meta{font-size:12px;color:var(--faint)}
+/* 홈 1단: 차트 + 오른쪽 */
+.home-top{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
+.chart-head{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.big{font-size:34px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums;margin:10px 0 0}
+.big small{font-size:15px;font-weight:600;margin-left:8px}
+.seg{margin-left:auto;display:flex;background:var(--soft);border-radius:9px;padding:3px}
+.seg button{border:0;background:none;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:600;color:var(--sub);border-radius:7px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.chart{position:relative;margin-top:10px}
+.chart svg{display:block;width:100%;height:300px;overflow:visible}
+.chart .tip{position:absolute;pointer-events:none;background:var(--inv);color:var(--inv-fg);font-size:12px;padding:6px 9px;border-radius:8px;white-space:nowrap;display:none;transform:translate(-50%,-110%)}
+.chart .tip b{font-size:13px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--sub);margin-top:6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.start-card{background:linear-gradient(135deg,var(--pri) 0%,#8b6cf0 100%);color:#fff;border-radius:16px;padding:20px 22px;display:block}
+.start-card small{opacity:.85;font-size:12.5px;font-weight:600}
+.start-card h3{margin:6px 0 6px;font-size:19px;color:#fff}
+.start-card p{margin:0;font-size:13.5px;opacity:.9;line-height:1.55}
+.start-card span{display:inline-block;margin-top:12px;background:rgba(255,255,255,.18);padding:6px 12px;border-radius:8px;font-weight:700;font-size:13px}
+.rank{list-style:none;margin:12px 0 0;padding:0}
+.rank li a{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:9px 4px;border-radius:8px}
+.rank li a:hover{background:var(--soft)}
+.rank .no{font-weight:800;color:var(--pri-text);font-size:14px}
+.rank b{font-size:14px;font-weight:600;display:block;line-height:1.4}
+.rank small{color:var(--sub);font-size:12px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+/* 지표 카드 */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:2px;min-height:140px}
+.tile .t{font-size:13px;color:var(--sub);font-weight:600;display:flex;gap:6px;align-items:center}
+.tile .t .q{margin:0 0 0 auto;width:17px;height:17px;border-radius:50%;border:1px solid var(--line);font-size:11px;display:grid;place-items:center;color:var(--faint);cursor:help}
+.tile .v{font-size:27px;font-weight:800;letter-spacing:-.6px;font-variant-numeric:tabular-nums;margin-top:6px}
+.tile .v small{font-size:14px;font-weight:600;color:var(--sub);margin-left:3px}
+.tile .s{font-size:12px;color:var(--faint);margin-top:auto}
+.tile svg{width:100%;height:36px;margin-top:6px}
+.meter{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;background:var(--band);border-radius:99px}
+/* 노트 부 카드 */
+.parts{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,transform .15s}
+.pcard:hover{border-color:var(--pri);transform:translateY(-2px)}
+.pcard .ic{font-size:24px}
+.pcard b{font-size:15.5px}
+.pcard p{margin:0;color:var(--sub);font-size:13px;line-height:1.5}
+.pcard .cnt{margin-top:auto;padding-top:8px;font-size:12px;font-weight:700;color:var(--pri-text)}
+.pcard .cnt.soon{color:var(--faint)}
+/* 리포트·CTA */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.report-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.report-row:last-child{border-bottom:0}
+.pill{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--soft);color:var(--sub)}
+.pill.pri{background:var(--pri-soft);color:var(--pri-text)}
+.cta{background:var(--inv);color:var(--inv-fg);border-radius:20px;padding:34px 36px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;margin-top:44px}
+.cta h2{margin:0 0 8px;font-size:24px;letter-spacing:-.5px;color:var(--inv-fg)}
+.cta p{margin:0;color:var(--inv-sub);font-size:14.5px}
+.cta .btns{display:flex;gap:10px;flex-wrap:wrap}
+.cta .b1{background:var(--pri);color:#fff;padding:12px 18px;border-radius:9px;font-weight:700}
+.cta .b2{border:1px solid var(--inv-line);color:var(--inv-fg);padding:12px 18px;border-radius:9px;font-weight:700}
+.cta .b1:hover,.cta .b2:hover{filter:brightness(1.1)}
+footer.lab-foot{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--faint);font-size:12.5px;line-height:1.7}
+footer.lab-foot .row{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:8px;color:var(--sub);font-weight:600}
+/* 노트 목록 */
+.page-h{margin:4px 0 22px}
+.page-h small{color:var(--pri-text);font-weight:800;font-size:13px}
+.page-h h1{margin:4px 0 6px;font-size:30px;letter-spacing:-.8px}
+.page-h p{margin:0;color:var(--sub)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:57px;background:var(--bg);padding:10px 0;z-index:5}
+.tabs a{padding:8px 14px;border-radius:99px;border:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--sub);background:var(--card)}
+.tabs a:hover,.tabs a.on{border-color:var(--pri);color:var(--pri-text)}
+.plist{margin:26px 0 8px}
+.plist h2{font-size:20px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.plist>p{margin:0 0 12px;color:var(--sub);font-size:14px}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+a.note:hover{border-color:var(--pri)}
+.note .no{font-size:12px;font-weight:800;color:var(--pri-text);display:flex;gap:6px;align-items:center}
+.note b{font-size:15.5px;line-height:1.4}
+.note p{margin:0;color:var(--sub);font-size:13px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.note.soon{background:transparent;border-style:dashed}
+.note.soon b{color:var(--sub)}
+.tag-wip{font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:5px;background:var(--soft);color:var(--faint)}
+/* 데이터 페이지 */
+.dtable{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.dtable th{color:var(--sub);font-weight:600;font-size:12.5px;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}
+.dtable td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line)}
+.dtable th:first-child,.dtable td:first-child{text-align:left}
+.bar5{display:inline-block;height:7px;border-radius:9px;background:var(--band);vertical-align:middle;margin-right:8px;opacity:.75}
+.hist{display:flex;align-items:flex-end;gap:3px;height:180px;margin-top:16px;padding-bottom:2px;border-bottom:1px solid var(--line)}
+.hist div{flex:1;background:var(--pri);opacity:.75;border-radius:4px 4px 0 0;position:relative;min-height:1px}
+.hist div.in{background:var(--band)}
+.hist div:hover{opacity:1}
+.hist-x{display:flex;gap:3px;font-size:11px;color:var(--faint);margin-top:4px}
+.hist-x span{flex:1;text-align:center}
+.src{font-size:12px;color:var(--faint);margin-top:12px;line-height:1.6}
+/* 글 보기: 목업 틀 위에 Lab 덧칠 */
+.art-wrap{padding-top:22px}
+.cta-mini{margin-top:26px;border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--pri-soft)}
+.cta-mini div{flex:1;min-width:220px}
+.cta-mini b{display:block;font-size:15.5px}
+.cta-mini span{font-size:13.5px;color:var(--sub)}
+.cta-mini a{background:var(--pri);color:#fff;padding:10px 16px;border-radius:9px;font-weight:700;font-size:14px}
+.cta-mini a.ghost{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.toc .lab-back{display:block;margin-top:14px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;font-weight:700;color:var(--text)}
+.toc .lab-back small{display:block;color:var(--sub);font-weight:500;font-size:12px}
+.draft-flag{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:6px;background:#fff4d6;color:#8a6200;vertical-align:4px}
+[data-theme="dark"] .draft-flag{background:#3a3115;color:#f0cf6a}
+.draftbar{background:#fff8e1;color:#7a5a00;font-size:12.5px;text-align:center;padding:6px 10px;border-bottom:1px solid #f1e2a8}
+[data-theme="dark"] .draftbar{background:#2b2512;color:#e6c869;border-color:#4a4020}
+@media (max-width:1100px){.home-top{grid-template-columns:1fr}.parts{grid-template-columns:repeat(3,1fr)}.tiles{grid-template-columns:repeat(2,1fr)}.lab-search input{width:150px}}
+@media (max-width:820px){.lab-search,.lab-tick .asof{display:none}.two,.cta{grid-template-columns:1fr}.notes{grid-template-columns:1fr 1fr}.lab-top .wrap{gap:12px}}
+@media (max-width:560px){.parts,.notes{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.go-kimp span{display:none}
+ .lab-top .wrap{flex-wrap:wrap;height:auto;padding-top:8px}.lab-nav{order:3;width:100%;padding-bottom:6px}.big{font-size:28px}.chart svg{height:240px}.cta{padding:26px 22px}
+ main.lab{padding-bottom:40px}}
+</style>
+</head>
+<body class="no-tags">
+<div class="draftbar">초안 목업 · 아직 배포 전입니다 — 숫자는 저장된 일별 데이터 기준, 실시간 시세는 연결 예정</div><header class="lab-top"><div class="wrap"><a class="lab-logo" href="index.html"><img src="logo.png" alt="">THE김프 <i>Lab</i></a><nav class="lab-nav"><a href="data.html">김프 데이터</a><a href="notes.html" class=on>THE김프 노트</a><a href="notes.html#strategy">투자 전략</a><a href="notes.html#mind">투자 마인드</a><a href="report.html">운용 리포트</a></nav><div class="lab-right"><div class="lab-search"><input id="q" placeholder="노트 검색  /" autocomplete="off"><div class="res" id="qres"></div></div><button class="icon-btn" id="themeBtn" title="화면 밝기">☀</button><a class="go-kimp" href="https://thekimp.co.kr" target="_blank" rel="noopener">THE김프<span> 바로가기</span> ↗</a></div></div></header><div class="lab-tick"><div class="wrap"><span><span class="k">BTC 김프</span><b class="up">+0.63%</b></span><span><span class="k">30일 평균</span><b>+1.43%</b></span><span><span class="k">1년 평균</span><b>+0.31%</b></span><span><span class="k">10년 중 ±5% 안</span><b>89%</b></span><span><span class="k">테더 시세</span><b>실시간 연결 예정</b></span><span class="asof">2026.11.30 종가 · 은행 환율 기준</span></div></div><script>const SEARCH=[{"t": "김프매매가 처음이라면?", "l": "김프매매의 원리와 수익, 주의할 리스크까지. 이 글 한 편으로 큰 그림을 먼저 잡습니다.", "p": "김프매매 이해하기", "h": "start-here.html", "s": false}, {"t": "김프는 무엇이고 왜 생기나", "l": "같은 비트코인인데 왜 한국에서만 더 비쌀까요? 거래소마다 장부가 따로 있고, 돈이 국경을 자유롭게 못 넘기 때문입니다.", "p": "김프매매 이해하기", "h": "what-is-kimp.html", "s": false}, {"t": "김프 계산하는 법: 환율이 섞인 김프와 테더값", "l": "가격은 1원도 안 움직였는데 김프가 3%에서 6%대로 뛸 수 있습니다. 김프 숫자 안에 환율이 섞여 있기 때문입니다.", "p": "김프매매 이해하기", "h": "kimp-fx-vs-tether.html", "s": false}, {"t": "헷징: 가격이 움직여도 괜찮은 이유", "l": "김프매매는 코인을 사지만 가격에 돈을 걸지 않습니다. 같은 수량을 반대로 한 번 더 잡아 두기 때문입니다.", "p": "김프매매 이해하기", "h": "hedging.html", "s": false}, {"t": "김프 수익의 원리: 진입 김프와 탈출 김프의 차이", "l": "김프가 3%라서 3%를 버는 게 아닙니다. 들어갈 때와 나올 때 김프가 얼마나 달라졌는지가 몫입니다.", "p": "김프매매 이해하기", "h": "entry-exit-gap.html", "s": false}, {"t": "화면의 김프와 내 손에 잡히는 김프", "l": "시세 화면에 뜬 김프만 보고 들어가면 왜 생각보다 덜 남을까요? 호가와 금액, 두 가지로 다시 계산하면 답이 나옵니다.", "p": "김프매매 이해하기", "h": "kimp-on-screen-vs-filled.html", "s": false}, {"t": "김프매매에 드는 비용", "l": "김프가 1% 움직였다고 1%가 다 남지 않습니다. 수수료, 스프레드, 슬리피지를 먼저 깔고 계산해야 합니다.", "p": "김프매매 이해하기", "h": "trading-costs.html", "s": false}, {"t": "펀딩비 읽는 법", "l": "해외에서 숏을 들고 있으면 하루에 몇 번씩 돈이 들어오거나 나갑니다. 김프가 가만히 있어도 움직이는 두 번째 손익, 펀딩비입니다.", "p": "김프매매 이해하기", "h": "funding-rate.html", "s": false}, {"t": "레버리지와 청산", "l": "김프매매에서 레버리지는 대박을 노리는 도구가 아니라 돈을 두 거래소에 나누는 비율입니다. 얼마나 버느냐보다 얼마나 버티느냐를 정합니다.", "p": "김프매매 이해하기", "h": "leverage-liquidation.html", "s": false}, {"t": "김프는 언제 커지고 언제 작아지나", "l": "김프는 몇 초 단위로도, 몇 달 단위로도 움직입니다. 무엇이 김프를 미는지 알면 좋은 진입 기회가 왜 그렇게 짧은지도 보입니다.", "p": "김프매매 이해하기", "h": "when-kimp-moves.html", "s": false}, {"t": "김프매매의 위험 정리", "l": "헷징을 했는데 왜 손실이 날 수 있을까요? 김프매매에도 분명한 위험이 있습니다. 무엇이 위험이고 어떻게 줄이는지 한곳에 모았습니다.", "p": "김프매매 이해하기", "h": "risks.html", "s": false}, {"t": "THE김프가 대신 해 주는 것", "l": "김프매매의 원리는 단순하지만, 매번 손으로 계산하고 두 거래소에 동시에 주문하기는 어렵습니다. THE김프가 어디까지 대신 하는지 정리했습니다.", "p": "김프매매 이해하기", "h": "what-thekimp-does.html", "s": false}, {"t": "시작 준비: 거래소 계정·API 연결과 보안", "l": "", "p": "커스텀 김프매매", "h": "notes.html#custom", "s": true}, {"t": "코인 고르는 기준", "l": "", "p": "커스텀 김프매매", "h": "notes.html#custom", "s": true}, {"t": "단일거래로 첫 헷징", "l": "", "p": "커스텀 김프매매", "h": "notes.html#custom", "s": true}, {"t": "그리드거래로 구간 나눠 반복하기", "l": "", "p": "커스텀 김프매매", "h": "notes.html#custom", "s": true}, {"t": "손절·알림·거래 중지 예약", "l": "", "p": "커스텀 김프매매", "h": "notes.html#custom", "s": true}, {"t": "거래 내역·자산 현황·수익 통계 읽기", "l": "", "p": "커스텀 김프매매", "h": "notes.html#custom", "s": true}, {"t": "흔한 실수와 오류 대응", "l": "", "p": "커스텀 김프매매", "h": "notes.html#custom", "s": true}, {"t": "풀오토가 맡는 것과 맡지 않는 것", "l": "", "p": "풀오토 김프매매", "h": "notes.html#fullauto", "s": true}, {"t": "무엇을 보고 들어가나: 평균보다 벌어진 김프", "l": "", "p": "풀오토 김프매매", "h": "notes.html#fullauto", "s": true}, {"t": "업비트 먼저, 바이낸스 다음: 주문 순서와 실패 처리", "l": "", "p": "풀오토 김프매매", "h": "notes.html#fullauto", "s": true}, {"t": "코인 자동 선정", "l": "", "p": "풀오토 김프매매", "h": "notes.html#fullauto", "s": true}, {"t": "펀딩비 가드: 한 번의 실패에서 배운 것", "l": "", "p": "풀오토 김프매매", "h": "notes.html#fullauto", "s": true}, {"t": "리밸런싱과 테더 하락", "l": "", "p": "풀오토 김프매매", "h": "notes.html#fullauto", "s": true}, {"t": "레버리지 관리: 청산 전에 먼저 줄인다", "l": "", "p": "풀오토 김프매매", "h": "notes.html#fullauto", "s": true}, {"t": "내 돈은 내 계정에", "l": "", "p": "풀오토 김프매매", "h": "notes.html#fullauto", "s": true}, {"t": "배당받는 비트코인", "l": "", "p": "투자 전략", "h": "notes.html#strategy", "s": true}, {"t": "비트코인 백서 읽기 (서론~계산, 결론은 강의 후)", "l": "", "p": "투자 전략", "h": "notes.html#strategy", "s": true}, {"t": "거래소 이벤트 리워드", "l": "", "p": "투자 전략", "h": "notes.html#strategy", "s": true}, {"t": "상장 전 코인과 실제 상장 (스페이스X)", "l": "", "p": "투자 전략", "h": "notes.html#strategy", "s": true}, {"t": "환전으로 남기기", "l": "", "p": "투자 전략", "h": "notes.html#strategy", "s": true}, {"t": "0원띠기", "l": "", "p": "투자 전략", "h": "notes.html#strategy", "s": true}, {"t": "펀비트라지 (추가 제안)", "l": "", "p": "투자 전략", "h": "notes.html#strategy", "s": true}, {"t": "예측이 아니라 구조로", "l": "", "p": "투자 마인드", "h": "notes.html#mind", "s": true}, {"t": "살아남는 것이 먼저", "l": "", "p": "투자 마인드", "h": "notes.html#mind", "s": true}, {"t": "오늘이 원금이다: 기준을 미리 정하기", "l": "", "p": "투자 마인드", "h": "notes.html#mind", "s": true}, {"t": "하락장에서 하는 일", "l": "", "p": "투자 마인드", "h": "notes.html#mind", "s": true}, {"t": "미스터 마켓과 안전마진", "l": "", "p": "투자 마인드", "h": "notes.html#mind", "s": true}, {"t": "해 보고 접은 것", "l": "", "p": "투자 마인드", "h": "notes.html#mind", "s": true}];</script><main class="lab art-wrap"><div class="wrap art-grid"><aside class="toc art-toc" aria-label="노트 목차"><div class="sepl">📚 THE김프 노트</div><div class="part open"><button>김프매매 이해하기</button><ul><li><a href="start-here.html"><span><i class="badge1">🔰 처음</i>1. 김프매매가 처음이라면?</span></a></li><li><a href="what-is-kimp.html"><span>2. 김프는 무엇이고 왜 생기나</span></a></li><li><a href="kimp-fx-vs-tether.html"><span>3. 김프 계산하는 법: 환율이 섞인 김프와 테더값</span></a></li><li><a href="hedging.html" class="on"><span>4. 헷징: 가격이 움직여도 괜찮은 이유</span></a></li><li><a href="entry-exit-gap.html"><span>5. 김프 수익의 원리: 진입 김프와 탈출 김프의 차이</span></a></li><li><a href="kimp-on-screen-vs-filled.html"><span>6. 화면의 김프와 내 손에 잡히는 김프</span></a></li><li><a href="trading-costs.html"><span>7. 김프매매에 드는 비용</span></a></li><li><a href="funding-rate.html"><span>8. 펀딩비 읽는 법</span></a></li><li><a href="leverage-liquidation.html"><span>9. 레버리지와 청산</span></a></li><li><a href="when-kimp-moves.html"><span>10. 김프는 언제 커지고 언제 작아지나</span></a></li><li><a href="risks.html"><span>11. 김프매매의 위험 정리</span></a></li><li><a href="what-thekimp-does.html"><span>12. THE김프가 대신 해 주는 것</span></a></li></ul></div><div class="part"><button>커스텀 김프매매</button><ul><li><a href="#"><span>1. 시작 준비: 거래소 계정·API 연결과 보안</span><i class="soon">준비 중</i></a></li><li><a href="#"><span>2. 코인 고르는 기준</span><i class="soon">준비 중</i></a></li><li><a href="#"><span>3. 단일거래로 첫 헷징</span><i class="soon">준비 중</i></a></li><li><a href="#"><span>4. 그리드거래로 구간 나눠 반복하기</span><i class="soon">준비 중</i></a></li><li><a href="#"><span>5. 손절·알림·거래 중지 예약</span><i class="soon">준비 중</i></a></li><li><a href="#"><span>6. 거래 내역·자산 현황·수익 통계 읽기</span><i class="soon">준비 중</i></a></li><li><a href="#"><span>7. 흔한 실수와 오류 대응</span><i class="soon">준비 중</i></a></li></ul></div><div class="part"><button>풀오토 김프매매</button><ul><li><a href="#"><span>1. 풀오토가 맡는 것과 맡지 않는 것</span><i class="soon">준비 중</i></a></li><li><a href="#"><span>2. 무엇을 보고 들어가나: 평균보다 벌어진 김프</span><i class="soon">준비 중</i></a></li><li><a href="#"><span>3. 업비트 먼저, 바이낸스 다음: 주문 순서와 실패 처리</span><i class="soon">준비 중</i></a></li><li><a href="#"><span>4. 코인 자동 선정</span><i class="soon">준비 중</i></a></li><li><a href="#"><span>5. 펀딩비 가드: 한 번의 실패에서 배운 것</span><i class="soon">준비 중</i></a></li><li><a href="#"><span>6. 리밸런싱과 테더 하락</span><i class="soon">준비 중</i></a></li><li><a href="#"><span>7. 레버리지 관리: 청산 전에 먼저 줄인다</span><i class="soon">준비 중</i></a></li><li><a href="#"><span>8. 내 돈은 내 계정에</span><i class="soon">준비 중</i></a></li></ul></div><div class="part"><button>투자 전략</button><ul><li><a href="#"><span>1. 배당받는 비트코인</span><i class="soon">준비 중</i></a></li><li><details><summary><span>2. 비트코인 백서 읽기 · 12편 ▾</span><i class="soon">준비 중</i></summary><ul><li><a href="#"><span>1장 서론</span></a></li><li><a href="#"><span>2장 거래</span></a></li><li><a href="#"><span>3장 타임스탬프 서버</span></a></li><li><a href="#"><span>4장 작업증명</span></a></li><li><a href="#"><span>5장 네트워크</span></a></li><li><a href="#"><span>6장 인센티브</span></a></li><li><a href="#"><span>7장 디스크 공간 회수</span></a></li><li><a href="#"><span>8장 간소화된 결제 검증</span></a></li><li><a href="#"><span>9장 가치의 결합과 분할</span></a></li><li><a href="#"><span>10장 프라이버시</span></a></li><li><a href="#"><span>11장 계산</span></a></li><li><a href="#"><span>12장 결론</span></a></li></ul></details></li><li><a href="#"><span>3. 거래소 이벤트 리워드</span><i class="soon">준비 중</i></a></li><li><a href="#"><span>4. 상장 전 코인과 실제 상장 (스페이스X)</span><i class="soon">준비 중</i></a></li><li><a href="#"><span>5. 환전으로 남기기</span><i class="soon">준비 중</i></a></li><li><a href="#"><span>6. 0원띠기</span><i class="soon">준비 중</i></a></li><li><a href="#"><span>7. 펀비트라지 (추가 제안)</span><i class="soon">준비 중</i></a></li></ul></div><div class="part"><button>투자 마인드</button><ul><li><a href="#"><span>1. 예측이 아니라 구조로</span><i class="soon">준비 중</i></a></li><li><a href="#"><span>2. 살아남는 것이 먼저</span><i class="soon">준비 중</i></a></li><li><a href="#"><span>3. 오늘이 원금이다: 기준을 미리 정하기</span><i class="soon">준비 중</i></a></li><li><a href="#"><span>4. 하락장에서 하는 일</span><i class="soon">준비 중</i></a></li><li><a href="#"><span>5. 미스터 마켓과 안전마진</span><i class="soon">준비 중</i></a></li><li><a href="#"><span>6. 해 보고 접은 것</span><i class="soon">준비 중</i></a></li></ul></div><a class="lab-back" href="data.html"><small>📊 김프 데이터</small>10년 김프 차트 보기 →</a><div class="kakao-mini">💬 궁금한 건 카톡방에서<br><span class="tiny muted">비밀번호</span> <span class="pw">thekimp</span><br><a class="btn kakao" style="margin-top:8px;padding:6px 12px;font-size:13px" href="https://open.kakao.com/o/grrBIdni" target="_blank" rel="noopener">참여하기 →</a></div></aside><nav class="qtoc" aria-label="핵심 질문"><details id="qtocBox" open><summary>핵심 질문</summary><div id="qtocList"><a href="#" data-q="1"><b>Q1.</b>숏이 뭐예요?</a><a href="#" data-q="2"><b>Q2.</b>왜 사면서 동시에 숏을 잡아요?</a><a href="#" data-q="3"><b>Q3.</b>그냥 해외에서 싸게 사서 한국으로 보내 팔면 안 돼요?</a><a href="#" data-q="4"><b>Q4.</b>헷징하면 위험이 하나도 없어요?</a><a href="#" data-q="5"><b>Q5.</b>두 거래소에 돈은 어떻게 나눠요?</a></div></details></nav><article class="card post"><div class="crumb"><a href="notes.html" style="color:var(--pri-text)">THE김프 노트</a> · <a href="notes.html#basics">김프매매 이해하기</a> · 4장</div><h1>헷징: 가격이 움직여도 괜찮은 이유<span class="draft-flag">검토 중 · 미공개</span></h1><p class="lead">김프매매는 코인을 사지만 가격에 돈을 걸지 않습니다. 같은 수량을 반대로 한 번 더 잡아 두기 때문입니다.</p><div class="byline"><img src="av-botsystem.png" alt=""><b>보트시스템</b></div><div id="qa"><div class="q v2" id="q1"><span class="qn">Q1.</span><h2><img src="av-kimzzi.png" alt="김찌">숏이 뭐예요?</h2></div><div class="ans"><div class="who"><img src="av-bot.png" alt="">보트의 답</div><div class="it"><span class="n">1-1</span><div><p><strong>가격이 오르면 수익이 발생하는 포지션을 롱, 내리면 수익이 발생하는 포지션을 숏이라고 합니다.</strong> 보통 코인 투자는 사서 오르기를 기다리니 롱입니다.</p></div></div><div class="it"><span class="n">1-2</span><div><p><strong>해외 거래소의 선물 시장에서는 코인이 없어도 숏을 잡을 수 있습니다.</strong> 담보로 테더를 맡기고 "이 코인 가격이 내려가면 내가 받고, 올라가면 내가 낸다"는 계약을 맺는 것입니다.</p></div></div><div class="it"><span class="n">1-3</span><div><p><strong>김프매매에서 쓰는 선물은 만기가 없는 무기한 선물입니다.</strong> 언제 닫을지는 내가 정합니다.</p></div></div></div><div class="q v2" id="q2"><span class="qn">Q2.</span><h2><img src="av-kimzzi.png" alt="김찌">왜 사면서 동시에 숏을 잡아요?</h2></div><div class="ans"><div class="who"><img src="av-bot.png" alt="">보트의 답</div><div class="it"><span class="n">2-1</span><div><p><strong>같은 수량의 롱과 숏을 들고 있으면 가격으로 생기는 손익이 서로 지워지기 때문입니다.</strong> 이걸 헷징이라고 합니다.</p></div></div><div class="it"><span class="n">2-2</span><div><p><strong>업비트에서 1,000만 원어치 코인을 사고, 바이낸스에서 같은 수량을 숏으로 잡았다고 해 봅시다.</strong></p><figure><table><thead><tr><th>가격</th><th>업비트 (현물)</th><th>바이낸스 (숏)</th><th>합계</th></tr></thead><tbody><tr><td>20% 오름</td><td>+200만 원</td><td>약 −200만 원</td><td>약 0원</td></tr><tr><td>그대로</td><td>0원</td><td>0원</td><td>0원</td></tr><tr><td>20% 내림</td><td>−200만 원</td><td>약 +200만 원</td><td>약 0원</td></tr></tbody><caption>표: 김프와 테더 시세가 그대로라면, 가격이 어디로 가든 합계는 거의 0입니다</caption></table></figure></div></div><div class="it"><span class="n">2-3</span><div><p><strong>비 오는 날 잘 팔리는 우산 가게와 맑은 날 잘 팔리는 선글라스 가게를 함께 가진 것과 비슷합니다.</strong> 날씨가 어떻든 두 가게를 합친 매출은 크게 변하지 않습니다.</p></div></div><div class="it"><span class="n">2-4</span><div><p><strong>가격이 지워지고 나면 남는 것은 두 거래소 가격의 차이, 즉 김프의 움직임입니다.</strong> 이게 김프매매의 수익원입니다.</p></div></div></div><div class="react"><img src="av-kimzzi.png" alt=""><div class="bub"><b>김찌</b>반토막이 나도 합계는 그대로네요. 그럼 반대로 코인이 두 배가 되면요?</div></div><div class="q v2" id="q3"><span class="qn">Q3.</span><h2><img src="av-kimzzi.png" alt="김찌">그냥 해외에서 싸게 사서 한국으로 보내 팔면 안 돼요?</h2></div><div class="ans"><div class="who"><img src="av-bot.png" alt="">보트의 답</div><div class="it"><span class="n">3-1</span><div><p><strong>그것도 방법이지만, 보내는 동안 기다려야 합니다.</strong> 코인 전송은 코인에 따라 몇 분에서 한 시간 넘게 걸립니다.</p></div></div><div class="it"><span class="n">3-2</span><div><p><strong>그사이 가격이나 김프가 바뀌면 차이가 사라지거나 손해가 날 수 있습니다.</strong> 게다가 이런 차이는 사람보다 훨씬 빠른 프로그램들이 먼저 가져갑니다.</p></div></div><div class="it"><span class="n">3-3</span><div><p><strong>헷징은 코인을 옮기지 않습니다.</strong> 두 거래소에서 동시에 포지션만 잡아 두고, 김프가 원하는 곳에 오면 양쪽을 동시에 닫습니다.</p></div></div><div class="it"><span class="n">3-4</span><div><p><strong>그래서 김프매매에서 가장 중요한 건 두 거래소 주문이 거의 동시에 체결되는 것입니다.</strong> 한쪽만 체결되면 그 순간에는 헷징이 아닙니다.</p></div></div></div><div class="q v2" id="q4"><span class="qn">Q4.</span><h2><img src="av-kimzzi.png" alt="김찌">헷징하면 위험이 하나도 없어요?</h2></div><div class="ans"><div class="who"><img src="av-bot.png" alt="">보트의 답</div><div class="it"><span class="n">4-1</span><div><p><strong>아닙니다. 헷징이 지우는 것은 가격 위험 하나뿐입니다.</strong></p></div></div><div class="it"><span class="n">4-2</span><div><p><strong>김프의 움직임은 남습니다.</strong> 이게 수익원이지만, 들어간 뒤 김프가 더 내려가면 손해입니다. <a href="entry-exit-gap.html">5장 김프 수익의 원리</a></p></div></div><div class="it"><span class="n">4-3</span><div><p><strong>테더 시세의 움직임도 남습니다.</strong> 해외 쪽 돈은 테더로 들고 있어서, 업비트 테더 시세가 내려가면 원화로 계산한 자산이 줄어듭니다. <a href="kimp-fx-vs-tether.html">3장 김프 계산하는 법</a></p></div></div><div class="it"><span class="n">4-4</span><div><p><strong>숏의 청산과 펀딩비도 남습니다.</strong> 앞에서 김찌가 물은 "두 배가 되면"이 바로 이 위험입니다. 숏은 가격이 오르면 손실이 나고, 담보가 모자라면 강제로 닫힙니다. <a href="funding-rate.html">8장 펀딩비 읽는 법</a>, <a href="leverage-liquidation.html">9장 레버리지와 청산</a></p></div></div></div><div class="q v2" id="q5"><span class="qn">Q5.</span><h2><img src="av-kimzzi.png" alt="김찌">두 거래소에 돈은 어떻게 나눠요?</h2></div><div class="ans"><div class="who"><img src="av-bot.png" alt="">보트의 답</div><div class="it"><span class="n">5-1</span><div><p><strong>레버리지를 쓰지 않으면 반반입니다.</strong> 1억 원이면 업비트 5천만 원으로 사고, 바이낸스에 5천만 원어치 테더를 담보로 넣어 같은 수량을 숏으로 잡습니다.</p></div></div><div class="it"><span class="n">5-2</span><div><p><strong>해외 선물은 담보의 몇 배까지 포지션을 잡을 수 있습니다.</strong> 4배를 쓰면 바이낸스에 2천만 원만 넣어도 8천만 원어치 숏을 잡을 수 있어서, 업비트에 8천만 원을 넣을 수 있습니다.</p></div></div><div class="it"><span class="n">5-3</span><div><p><strong>김프 수익은 업비트에 넣은 금액만큼 생기니, 레버리지를 쓰면 같은 돈으로 더 벌 수 있습니다.</strong> 대신 담보가 얇아져 청산 위험이 커집니다.</p></div></div><div class="it"><span class="n">5-4</span><div><p><strong>THE김프 이용 가이드는 해외 레버리지 4~5배를 권장하고, 처음이라면 4배부터 시작하기를 권합니다.</strong> 자세한 계산은 <a href="leverage-liquidation.html">9장 레버리지와 청산</a>에 있습니다.</p></div></div></div></div><div class="sumbox"><b>한 줄 정리</b><div style="margin-top:4px">국내에서 현물을 사고 해외에서 같은 수량을 선물 숏으로 잡으면 가격 손익이 서로 지워지고, 김프의 움직임만 남습니다.</div></div><div class="cta-mini"><div><b>이 구조를 자동으로 굴리고 싶다면</b><span>THE김프 풀오토는 본인 계정 안에서, 출금 권한 없는 키로만 운용합니다.</span></div><a class="ghost" href="https://thekimp.co.kr" target="_blank" rel="noopener">THE김프 보기</a><a href="https://thekimp.co.kr/#consult" target="_blank" rel="noopener">풀오토 상담</a></div><div class="disc"><b>안내</b> · 이 글은 김프매매를 이해하도록 돕기 위한 정보이며, 특정 코인의 매수·매도나 투자를 권유하지 않습니다. 예시 수치는 설명을 위한 것이고 실제 결과는 거래 시점·금액·수수료에 따라 달라집니다. 가상자산 거래는 원금 손실이 생길 수 있으며, 투자 판단과 그 결과의 책임은 본인에게 있습니다. THE김프는 이 글에 나오는 서비스를 운영합니다.</div><nav class="pager" aria-label="이전·다음 장"><a href="kimp-fx-vs-tether.html"><small>← 이전 장</small>김프 계산하는 법: 환율이 섞인 김프와 테더값</a><a href="entry-exit-gap.html" class="next"><small>다음 장 →</small>김프 수익의 원리: 진입 김프와 탈출 김프의 차이</a></nav></article></div></main><footer class="lab-foot"><div class="wrap"><div class="row"><a href="https://thekimp.co.kr" target="_blank" rel="noopener">THE김프</a><a href="notes.html">THE김프 노트</a><a href="data.html">김프 데이터</a><a href="https://open.kakao.com/o/grrBIdni" target="_blank" rel="noopener">카카오톡 오픈채팅</a></div><div>THE김프 Lab은 김프매매와 투자 구조를 공부하는 공간입니다. 이 사이트의 글과 데이터는 이해를 돕기 위한 정보이며 특정 코인의 매수·매도나 투자를 권유하지 않습니다. 가상자산 거래는 원금 손실이 생길 수 있으며, 투자 판단과 그 결과의 책임은 본인에게 있습니다.</div><div style="margin-top:6px">© THE김프 · 글쓴이 보트시스템</div></div></footer><script>
+document.getElementById('themeBtn').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';localStorage.setItem('lab-theme',r.dataset.theme);if(window.redraw)redraw();};
+(function(){const inp=document.getElementById('q'),box=document.getElementById('qres');if(!inp)return;
+inp.addEventListener('input',()=>{const k=inp.value.trim();if(!k){box.classList.remove('on');return;}
+const hit=SEARCH.filter(x=>(x.t+' '+x.l+' '+x.p).includes(k)).slice(0,8);
+box.innerHTML=hit.length?hit.map(x=>`<a href="${x.h}">${x.t}<small>${x.p}${x.s?' · 준비 중':''}</small></a>`).join(''):'<a>검색 결과가 없습니다</a>';box.classList.add('on');});
+document.addEventListener('click',e=>{if(!e.target.closest('.lab-search'))box.classList.remove('on');});
+addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==inp){e.preventDefault();inp.focus();}});})();
+</script><script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#qtocBox').open=innerWidth>1180;
+function spy(){const qs=$$('#qa .q');let on=0;qs.forEach((q,i)=>{if(q.getBoundingClientRect().top<140)on=i;});$$('#qtocList a').forEach((a,i)=>a.classList.toggle('on',i===on));}
+addEventListener('scroll',spy,{passive:true});spy();
+document.addEventListener('click',e=>{
+  const qa=e.target.closest('#qtocList a');if(qa){e.preventDefault();const t=document.getElementById('q'+qa.dataset.q);scrollTo({top:t.getBoundingClientRect().top+scrollY-16,behavior:'smooth'});if(innerWidth<=1180)$('#qtocBox').open=false;return;}
+  const pb=e.target.closest('.part>button,.sh-part>button');if(pb){pb.parentElement.classList.toggle('open');return;}
+  if(e.target.closest('[data-sheet]')){e.preventDefault();document.body.classList.add('sheet-open');return;}
+  if(e.target.id==='sheetBg')document.body.classList.remove('sheet-open');
+});
+</script>
+</body>
+</html>
