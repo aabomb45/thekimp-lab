@@ -671,6 +671,37 @@ a.jcard:hover{border-color:var(--ink)}
 .jpost .tile .v{font-size:22px;white-space:nowrap}
 .jpost h2{font-size:19px;margin:30px 0 8px}
 .jpost p{line-height:1.75;margin:0 0 10px}
+/* 12-13 운영일지 개편: 차트(왼쪽) + COMING SOON·풀오토 상담(오른쪽), 아래 끝선 맞춤 */
+.jtiles .tile{min-height:116px}
+.jgrid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:stretch}
+.jchart{display:flex;flex-direction:column}
+.jch{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.jch h3{font-size:17px}
+.jch span{font-size:13px;color:var(--sub)}
+.jch a{margin-left:auto;font-size:13px;color:var(--sub);font-weight:600}
+.jch a:hover{color:var(--ink)}
+.jchart .mbars{height:236px}
+.jnote{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint);line-height:1.55}
+.jchart .mx{margin-bottom:16px}
+.jnote p{margin:0 0 3px}.jnote p:last-child{margin:0}
+.jside{display:flex;flex-direction:column;gap:16px}
+.jsoon{flex:1;position:relative;border:1.5px dashed var(--line);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:6px;background:transparent}
+.jsoon .soon-tag{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.8px;padding:4px 9px;border-radius:999px;background:var(--butter);color:var(--ink);margin-bottom:6px}
+.jsoon .mo{font-size:12.5px;font-weight:800;color:var(--sub)}
+.jsoon b{font-size:19px}
+.jsoon p{margin:0;color:var(--sub);font-size:14px;line-height:1.6}
+.jsoon .nums{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:13.5px;font-variant-numeric:tabular-nums}
+.jsoon .nums b{font-size:16px}
+.jsoon small{margin-top:auto;padding-top:12px;font-size:12.5px;color:var(--faint)}
+.jconsult{background:var(--inv);color:var(--inv-fg);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:6px;text-decoration:none}
+.jconsult .aic{width:34px;height:34px;border-radius:50%;background:var(--butter);color:var(--ink);display:grid;place-items:center;margin-bottom:4px}
+.jconsult .aic svg{width:18px;height:18px}
+.jconsult b{font-size:17px;color:var(--inv-fg)}
+.jconsult p{margin:0;color:var(--inv-sub);font-size:13.5px;line-height:1.6}
+.jconsult .go{align-self:flex-start;margin-top:8px;background:var(--butter);color:var(--ink);font-weight:800;font-size:14px;padding:10px 16px;border-radius:9px}
+.jconsult:hover .go{filter:brightness(1.06)}
+@media (max-width:900px){.jgrid{grid-template-columns:minmax(0,1fr)}.jsoon small{margin-top:6px}}
+@media (max-width:560px){.jtiles .tile .v{font-size:21px;white-space:nowrap}}
 .ph{background:var(--soft);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;color:var(--sub);font-size:14px;line-height:1.65}
 /* 12-12 개편(성훈): 상단 카톡 버튼·모바일 하단 두 버튼 → 베타식 하단 4칸 탭 바 + 더보기 시트, 글 끝·목록 끝 조용한 카톡 한 줄 */
 body{overflow-x:clip}
