@@ -378,6 +378,8 @@ body.sheet-open .sheet,body.sheet-open .sheet-bg{display:block}
 /* 12-14 HTML 그림 조각(v-). 3색(크림·블랙·버터)+사이트 옅은 단계만 */
 .post figure.fig-small{max-width:320px;margin:10px auto 6px}
 .post figure.fig-mid{max-width:480px;margin:10px auto 6px}
+.vfig .v-pos.v-shot{grid-template-columns:auto minmax(0,1fr);gap:16px}
+@media (max-width:520px){.vfig .v-pos.v-shot{grid-template-columns:1fr}}
 .post figure.vfig{overflow:visible;margin:10px 0 6px;font-size:14px;line-height:1.5}
 .vfig .v-box{background:var(--cream,#F6F1E7);border:1px solid var(--line);border-radius:12px;padding:14px}
 .vfig .v-cap{font-size:12px;color:var(--sub);margin-top:6px}
