@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>운영일지 · THE김프 Lab</title>
-<meta name="description" content="김프가 왜 생기고 어떻게 움직이는지, 10년 데이터와 질문 글로 풀어 봅니다.">
+<meta name="description" content="THE김프 풀오토 1억 운영 계좌의 기록 — 매달 말 누적 수익률과 그달의 운영일지">
 <link rel="canonical" href="https://lab.thekimp.co.kr/journal">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="THE김프 Lab">
 <meta property="og:title" content="운영일지 · THE김프 Lab">
-<meta property="og:description" content="김프가 왜 생기고 어떻게 움직이는지, 10년 데이터와 질문 글로 풀어 봅니다.">
+<meta property="og:description" content="THE김프 풀오토 1억 운영 계좌의 기록 — 매달 말 누적 수익률과 그달의 운영일지">
 <meta property="og:url" content="https://lab.thekimp.co.kr/journal">
 <meta property="og:image" content="https://lab.thekimp.co.kr/og.png">
 <meta property="og:image:width" content="1200">
@@ -1017,10 +1017,91 @@ body.ls-open .lnav{z-index:72}
  .parts{gap:10px}.pcard{padding:14px 16px;gap:4px;flex-direction:row;flex-wrap:wrap;align-items:center;border-radius:14px}
  .pcard>.no{order:1}.pcard .cnt{order:2;margin:0 0 0 auto;padding-top:0}
  .pcard>b,.pcard>p,.pcard>.subs{order:3;flex-basis:100%}.pcard b{font-size:15px;margin-top:2px}.pcard p{font-size:12.5px}.pcard .subs{margin:4px 0 0}}
+/* 12-17 운영일지 누적형(성훈 확정): 상단 = THE김프 운영현황과 같은 구성, 누적 수익률 꺾은선(11.28 시작 0%, 월말 점, 이번 달 점선), 달 선택 드롭다운 */
+.jhc{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-top:8px}
+.jhc .ic{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none}
+.jhc .ic svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.jhc>div{min-width:0;flex:1}
+.jhc h1{margin:0;font-size:21px;letter-spacing:-.4px;line-height:1.4;word-break:keep-all}
+.jhc .run{display:inline-block;white-space:nowrap;font-size:12px;font-weight:800;background:var(--butter);color:var(--ink);border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:3px}
+.jhc .run:before{content:"\25CF  ";font-size:9px;vertical-align:1px}
+.jhc .sub{font-size:13px;color:var(--faint);margin-top:2px;word-break:keep-all}
+.jhc .kakao{margin-left:auto;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--cream,#F6F1E7);border-radius:12px;padding:12px 18px;font-size:15px;font-weight:800;white-space:nowrap;text-decoration:none}
+.jhc .kakao i{width:26px;height:26px;border-radius:8px;background:var(--butter);color:var(--ink);display:grid;place-items:center}
+.jhc .kakao i svg{width:16px;height:16px}
+.jsc{display:grid;grid-template-columns:1fr 1fr 2fr;background:var(--card);border:1px solid var(--line);border-radius:18px;margin:14px 0}
+.jsc>div{padding:22px 22px 20px;border-left:1px solid var(--line);min-width:0}
+.jsc>div:first-child{border-left:0}
+.jsc .pair{display:grid;grid-template-columns:1fr 1fr;padding:0}
+.jsc .pair>div{padding:22px 22px 20px;min-width:0}
+.jsc .pair>div+div{border-left:1px solid var(--line);margin:18px 0;padding:4px 22px 2px}
+.jsc .t{font-size:13.5px;color:var(--sub);font-weight:700}
+.jsc .v{font-size:clamp(20px,2.5vw,30px);font-weight:800;letter-spacing:-.6px;font-variant-numeric:tabular-nums;margin:8px 0 6px;white-space:nowrap}
+.jsc .s{font-size:12.5px;color:var(--faint);word-break:keep-all}
+.jcb{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.jcb .jch{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.jcb .jch h3{margin:0;font-size:17px}
+.jcb .jch span{font-size:12.5px;color:var(--faint)}
+.jcb .jch a{margin-left:auto;font-size:13px;font-weight:700;color:var(--sub)}
+.jlg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--sub);margin:10px 0 0}
+.jlg i{display:inline-block;vertical-align:middle;margin-right:6px}
+.jlg .dot{width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.jlg .dash{width:20px;border-top:2px dashed var(--ink)}
+.jlg .lv{width:10px;height:10px;border-radius:50%;background:var(--butter);border:2px solid var(--ink)}
+.jcum{position:relative;margin-top:6px;min-height:200px}
+.jcum svg{display:block;width:100%;overflow:visible}
+.jcum .tip{position:absolute;pointer-events:none;background:var(--ink);color:#F6F1E7;border-radius:10px;padding:9px 12px;font-size:12.5px;line-height:1.5;min-width:150px;max-width:240px;transform:translate(-50%,calc(-100% - 14px));opacity:0;transition:opacity .12s;z-index:3}
+.jcum .tip b{font-size:15px;display:block;font-variant-numeric:tabular-nums}
+.jcum .tip .gain{color:#FF8A8A}.jcum .tip .loss{color:#8DB5FF}
+.jcum .tip small{color:#CFC9B8;display:block}
+.jcn{margin:12px 0 0;font-size:12px;color:var(--faint);word-break:keep-all}
+.jfeed{max-width:860px;margin:34px auto 0;scroll-margin-top:110px}
+.jfh{display:flex;align-items:center;gap:12px;margin:0 0 14px;flex-wrap:wrap}
+.jfh h2{margin:0;font-size:22px;letter-spacing:-.4px}
+.jselw{margin-left:auto;position:relative}
+.jselw:after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.jselw select{appearance:none;-webkit-appearance:none;font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 40px 10px 14px;min-width:240px;cursor:pointer}
+.jselw select:hover,.jselw select:focus{border-color:var(--ink);outline:none}
+.jent{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 28px}
+.jent.pend{background:transparent;border:1px dashed var(--ink)}
+.jeh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.jeh h3{margin:0;font-size:20px;letter-spacing:-.4px}
+.jst{font-size:11.5px;font-weight:900;border-radius:6px;padding:3px 8px;background:var(--butter);color:var(--ink)}
+.jst.done{background:var(--ink);color:#F6F1E7}
+.jcv{margin-left:auto;font-size:13px;color:var(--sub)}
+.jcv b{font-size:17px;font-variant-numeric:tabular-nums}
+.jpt{display:block;font-size:17px;margin:14px 0 6px;word-break:keep-all}
+.jent p{margin:0;font-size:15px;line-height:1.85;color:var(--sub);word-break:keep-all}
+.jent .jline{margin:14px 0 0;font-size:18px;font-weight:800;line-height:1.5;color:var(--ink);border-left:5px solid var(--butter);padding:2px 0 2px 14px}
+.jchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.jchips span{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--sub);background:var(--bg)}
+.jchips span.dip{border:1px dashed var(--ink)}
+.jbody{margin-top:16px}
+.jbody p{color:var(--text,var(--ink));font-size:15.5px}
+.jwait{margin-top:14px!important}
+.jwhen{display:inline-flex;margin-top:14px;font-size:13px;font-weight:700;color:var(--ink);background:var(--pri-soft);border-radius:999px;padding:6px 14px}
+.jai{font-size:12.5px;color:var(--faint);text-align:center;margin:18px 0 0;word-break:keep-all}
+@media (max-width:760px){
+  .jhc{flex-wrap:wrap;padding:16px}
+  .jhc h1{font-size:18px}
+  .jhc .kakao{margin-left:0;width:100%;justify-content:center}
+  .jsc{grid-template-columns:1fr 1fr}
+  .jsc .pair{grid-column:1 / -1;border-left:0;border-top:1px solid var(--line)}
+  .jsc>div,.jsc .pair>div{padding:16px}
+  .jsc .pair>div+div{margin:12px 0;padding:4px 16px}
+  .jsc .v{font-size:clamp(17px,5.2vw,21px)}
+  .jcb{padding:16px}
+  .jfeed{margin-top:24px}
+  .jselw{margin-left:0;width:100%}
+  .jselw select{width:100%}
+  .jent{padding:18px}
+  .jcv{margin-left:0;width:100%}
+  .jent .jline{font-size:16px}
+}
 </style>
 </head>
 <body class="no-tags">
-<div class="lab-stick"><div class="lab-tick"><div class="wrap"><div class="tk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span class="k">환율</span><b id="lv-fx">—</b></div><i class="tk-sep"></i><div class="tk tk-usdt" id="lv-usdt-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg><span class="k">테더<span class="m-only">(<span data-exs>업</span>)</span></span><button class="tk-sw" id="lv-sw" type="button" aria-label="테더 거래소 바꾸기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/></svg><span class="tk-tip">현재: <span data-ex>업비트</span> / 클릭 시 <span data-ex2>빗썸</span></span></button><b id="lv-usdt">—</b><span class="tk-chg" id="lv-chg"></span></div><i class="tk-sep"></i><div class="tk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg><span class="k">김프</span><b id="lv-kimp">—</b></div></div></div><header class="lab-top"><div class="wrap"><a class="lab-logo" href="./"><img src="logo.png" alt="">THE김프 <i>Lab</i></a><nav class="lab-nav"><a href="data">김프 데이터</a><a href="kimp">김프매매</a><a href="journal" class=on>운영일지</a><a href="strategy">투자전략</a><a href="philosophy">투자철학</a></nav><div class="lab-right"><a class="go-kimp" href="https://thekimp.co.kr" target="_blank" rel="noopener"><img src="logo-black.png" alt="">THE김프 ↗</a><div class="lab-search"><input id="q" placeholder="글 검색  /" autocomplete="off" aria-label="글 검색"><div class="res" id="qres"></div></div></div></div></header></div><nav class="lnav" aria-label="하단 메뉴"><a href="data"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>김프 데이터</a><a href="kimp"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg>김프매매</a><a href="journal" class=on><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/></svg>운영일지</a><button type="button" data-lsheet><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>더보기</button></nav><div class="lsbg" id="lsbg"></div><div class="lsheet" id="lsheet" role="dialog" aria-label="더보기"><div class="lsh"><h4>더보기</h4><button type="button" id="lsClose" aria-label="닫기"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="kcard"><span class="kic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></span><span class="ktx"><b>THE김프 카카오톡 오픈채팅</b>비밀번호 <code>thekimp</code></span><a href="https://open.kakao.com/o/grrBIdni" target="_blank" rel="noopener" data-pw="thekimp">참여하기</a></div><div class="srow"><a href="strategy"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/></svg>투자전략</a><a href="philosophy"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg>투자철학</a><a href="https://thekimp.co.kr" target="_blank" rel="noopener"><img src="logo-black.png" alt="">THE김프 ↗</a></div><div class="s1on1">풀오토가 궁금하시면<a href="https://open.kakao.com/o/sAzcT20i" target="_blank" rel="noopener">1:1 상담방 →</a></div></div><script>const SEARCH=[{"t": "김프매매가 처음이라면?", "l": "김프매매의 원리와 수익, 주의할 리스크까지. 이 글 한 편으로 큰 그림을 먼저 잡습니다.", "p": "김프매매 원리", "h": "start-here", "s": false}, {"t": "김프는 무엇이고 왜 생기나", "l": "같은 비트코인인데 왜 한국에서만 더 비쌀까요? 거래소마다 장부가 따로 있고, 돈이 국경을 자유롭게 못 넘기 때문입니다.", "p": "김프매매 원리", "h": "what-is-kimp", "s": false}, {"t": "김프 계산하는 법: 환율이 섞인 김프와 테더값", "l": "가격은 1원도 안 움직였는데 김프가 3%에서 6%대로 뛸 수 있습니다. 김프 안에 환율이 섞여 있기 때문입니다.", "p": "김프매매 원리", "h": "kimp-fx-vs-tether", "s": false}, {"t": "헷징: 가격이 움직여도 괜찮은 이유", "l": "김프매매는 코인을 사지만 가격 방향에 기대지 않습니다. 같은 수량을 반대 방향으로 한 번 더 잡아 두기 때문입니다.", "p": "김프매매 원리", "h": "hedging", "s": false}, {"t": "김프 수익의 원리", "l": "김프가 3%라서 3% 수익이 나는 게 아닙니다. 들어갈 때와 나올 때 김프가 얼마나 달라졌는지가 수익입니다.", "p": "김프매매 원리", "h": "entry-exit-gap", "s": false}, {"t": "김프매매의 핵심: 실제로 체결되는 김프", "l": "THE김프 외 김프 사이트에 뜬 김프는 방금 거래된 가격(체결가)으로 계산한 값입니다. 실제 주문은 지금 걸린 호가와 진입할 금액으로 체결되므로, 그 기준으로 김프를 다시 봐야 합니다.", "p": "김프매매 원리", "h": "kimp-on-screen-vs-filled", "s": false}, {"t": "김프매매에 드는 비용", "l": "주식을 사고팔 때 거래 비용이 드는 것처럼, 김프매매에도 비용이 듭니다. 수수료, 스프레드, 슬리피지까지 고려해 매매해야 합니다.", "p": "김프매매 원리", "h": "trading-costs", "s": false}, {"t": "펀딩비 읽는 법", "l": "해외 거래소에서 숏을 들고 있으면 하루에 몇 번씩 돈을 받거나 냅니다. 김프 진입 후 변동이 없어도 발생하는 두 번째 손익, 펀딩비입니다.", "p": "김프매매 원리", "h": "funding-rate", "s": false}, {"t": "레버리지와 청산", "l": "김프매매에서 레버리지는 수익을 키우는 도구라기보다 국내·해외 거래소에 돈을 나누는 비율입니다.", "p": "김프매매 원리", "h": "leverage-liquidation", "s": false}, {"t": "김프는 언제 커지고 언제 작아지나", "l": "김프는 짧게는 몇 초 단위로, 길게는 몇 달 단위로 변동합니다. 변동 주기마다 김프를 움직이는 요인이 다르고, 이를 알면 좋은 진입 기회가 왜 짧게 열렸다 닫히는지도 보입니다.", "p": "김프매매 원리", "h": "when-kimp-moves", "s": false}, {"t": "김프매매의 위험 정리", "l": "헷징을 했는데 왜 손실이 날 수 있을까요? 헷징은 가격 위험만 지울 뿐, 김프매매에도 주의해야 할 리스크가 남습니다. 무엇이 위험이고 어떻게 줄이는지 한곳에 모았습니다.", "p": "김프매매 원리", "h": "risks", "s": false}, {"t": "THE김프가 대신 해 주는 것", "l": "김프매매의 원리는 단순하지만, 매번 손으로 계산하고 두 거래소에 동시에 주문하기는 어렵습니다. THE김프가 어디까지 대신 하는지 정리했습니다.", "p": "김프매매 원리", "h": "what-thekimp-does", "s": false}, {"t": "시작 준비: 거래소 계정·API 연결과 보안", "l": "", "p": "커스텀 김프매매", "h": "kimp#custom", "s": true}, {"t": "코인 고르는 기준", "l": "", "p": "커스텀 김프매매", "h": "kimp#custom", "s": true}, {"t": "단일거래로 첫 헷징", "l": "", "p": "커스텀 김프매매", "h": "kimp#custom", "s": true}, {"t": "그리드거래로 구간 나눠 반복하기", "l": "", "p": "커스텀 김프매매", "h": "kimp#custom", "s": true}, {"t": "손절·알림·거래 중지 예약", "l": "", "p": "커스텀 김프매매", "h": "kimp#custom", "s": true}, {"t": "거래 내역·자산 현황·수익 통계 읽기", "l": "", "p": "커스텀 김프매매", "h": "kimp#custom", "s": true}, {"t": "흔한 실수와 오류 대응", "l": "", "p": "커스텀 김프매매", "h": "kimp#custom", "s": true}, {"t": "풀오토가 맡는 것과 맡지 않는 것", "l": "", "p": "풀오토 김프매매", "h": "kimp#fullauto", "s": true}, {"t": "무엇을 보고 들어가나: 평균보다 벌어진 김프", "l": "", "p": "풀오토 김프매매", "h": "kimp#fullauto", "s": true}, {"t": "한쪽만 체결되면? 양쪽 주문과 실패 처리", "l": "", "p": "풀오토 김프매매", "h": "kimp#fullauto", "s": true}, {"t": "코인 자동 선정", "l": "", "p": "풀오토 김프매매", "h": "kimp#fullauto", "s": true}, {"t": "펀딩비 가드: 한 번의 실패에서 배운 것", "l": "", "p": "풀오토 김프매매", "h": "kimp#fullauto", "s": true}, {"t": "일별 실현 손익은 매일 쌓이는데, 누적 수익은 왜 다를까요?", "l": "THE김프 운영 현황에는 일별 실현 손익과 누적 수익이 함께 나옵니다. 두 손익은 세는 범위가 다릅니다. 풀오토 계좌의 손익을 두 가지로 나눠 보면 차이가 어디서 생기는지 보입니다.", "p": "풀오토 김프매매", "h": "daily-vs-cumulative", "s": false}, {"t": "레버리지 관리: 청산 전에 먼저 줄인다", "l": "", "p": "풀오토 김프매매", "h": "kimp#fullauto", "s": true}, {"t": "내 돈은 내 계정에", "l": "", "p": "풀오토 김프매매", "h": "kimp#fullauto", "s": true}];</script><main class="lab"><div class="wrap"><div class="page-h"><small>운영일지</small><h1>THE김프 풀오토 1억 운영 계좌의 한 달</h1><p>원금 1억 원으로 2026.11.28부터 운영 중인 THE김프 계좌의 기록입니다. 매달 마감 뒤 그달의 수익과 있었던 일을 정리합니다.</p></div><div class="jtiles tiles"><div class="tile"><div class="t">누적 수익</div><div class="v" data-j="pnl">—</div><div class="s">원금 1억 원 대비 · 실시간</div></div><div class="tile"><div class="t">누적 수익률</div><div class="v" data-j="pct">—</div><div class="s">계좌 평가금 기준</div></div><div class="tile"><div class="t">운영 기간</div><div class="v" data-j="daysN">—</div><div class="s">2026.11.28 시작</div></div><div class="tile"><div class="t">누적 승률</div><div class="v" data-j="win">—</div><div class="s" data-j="winN">청산한 매매 기준</div></div></div><div class="jgrid"><section class="box jchart"><div class="jch"><h3>월별 수익</h3><span>월초 대비 월말 계좌 평가금 · 이번 달은 실시간</span><a href="https://thekimp.co.kr/journal" target="_blank" rel="noopener">실시간 운영 현황 ↗</a></div><div class="mbars" id="mbars"></div><div class="mx" id="mx"></div><div class="jnote"><p>운영 계좌 수익은 THE김프 운영 현황과 같은 기준(원금 대비 계좌 평가금)입니다.</p><p>과거 운영 기록은 미래 결과를 보장하지 않습니다.</p><p>김프 역전·거래소 장애·강제청산 등으로 원금 손실이 날 수 있습니다.</p><p>모든 매매는 고객 본인 계정에서 이뤄집니다.</p></div></section><div class="jside"><div class="jsoon"><span class="soon-tag">COMING SOON</span><span class="mo">진행 중</span><b><span data-j="monLabel">이번 달</span> 운영일지</b><p>월말 마감 뒤 그달의 수익과 있었던 일을 정리해서 올립니다.</p><div class="nums"><span>지금까지 <b data-j="mon">—</b></span><span><b data-j="monPct">—</b></span></div><small>11월은 28일에 운영을 시작해 사흘만 운영했습니다.<br>운영일지는 12월부터 올릴 예정입니다.</small></div><a class="jconsult" href="https://open.kakao.com/o/sAzcT20i" target="_blank" rel="noopener"><span class="aic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></span><b>풀오토가 궁금하시다면</b><p>이 계좌와 같은 방식으로, 고객 본인 계정에서 운영합니다. 궁금한 점은 1:1 상담방에서 바로 답해 드립니다.</p><span class="go">1:1 상담방 열기 ↗</span></a></div></div></div></main><footer class="lab-foot"><div class="wrap"><div class="row"><a href="https://blog.naver.com/space--0" target="_blank" rel="noopener">보트시스템 블로그 ↗</a><a href="https://www.youtube.com/@kimp_kimzzi" target="_blank" rel="noopener">유튜브 김프 뜯는 김찌 ↗</a></div><div style="font-weight:700;color:var(--text);margin-bottom:6px">방향을 예측하는 대신, 원리를 설명하고 기록을 공개합니다.</div><div>THE김프 Lab은 김프의 원리와 데이터를 한곳에 모아 쉽게 풀어 보는 공간입니다. 이 사이트의 글과 데이터는 이해를 돕기 위한 정보이며 특정 코인의 매수·매도나 투자를 권유하지 않습니다. 운영 기록은 과거의 실제 결과이며 미래 수익을 보장하지 않습니다. 김프 역전·거래소 장애·강제청산 등으로 원금 손실이 날 수 있으며, 모든 매매는 본인 명의 계정에서 이뤄집니다. 투자 판단과 그 결과의 책임은 본인에게 있습니다.</div><div style="margin-top:6px">© THE김프 · 보트시스템 · 이 사이트의 글·그림·데이터는 THE김프의 저작물입니다. 허락 없이 복제·전재·재배포하거나 AI 학습에 쓸 수 없습니다.</div></div></footer><script>
+<div class="lab-stick"><div class="lab-tick"><div class="wrap"><div class="tk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span class="k">환율</span><b id="lv-fx">—</b></div><i class="tk-sep"></i><div class="tk tk-usdt" id="lv-usdt-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg><span class="k">테더<span class="m-only">(<span data-exs>업</span>)</span></span><button class="tk-sw" id="lv-sw" type="button" aria-label="테더 거래소 바꾸기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/></svg><span class="tk-tip">현재: <span data-ex>업비트</span> / 클릭 시 <span data-ex2>빗썸</span></span></button><b id="lv-usdt">—</b><span class="tk-chg" id="lv-chg"></span></div><i class="tk-sep"></i><div class="tk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg><span class="k">김프</span><b id="lv-kimp">—</b></div></div></div><header class="lab-top"><div class="wrap"><a class="lab-logo" href="./"><img src="logo.png" alt="">THE김프 <i>Lab</i></a><nav class="lab-nav"><a href="data">김프 데이터</a><a href="kimp">김프매매</a><a href="journal" class=on>운영일지</a><a href="strategy">투자전략</a><a href="philosophy">투자철학</a></nav><div class="lab-right"><a class="go-kimp" href="https://thekimp.co.kr" target="_blank" rel="noopener"><img src="logo-black.png" alt="">THE김프 ↗</a><div class="lab-search"><input id="q" placeholder="글 검색  /" autocomplete="off" aria-label="글 검색"><div class="res" id="qres"></div></div></div></div></header></div><nav class="lnav" aria-label="하단 메뉴"><a href="data"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>김프 데이터</a><a href="kimp"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg>김프매매</a><a href="journal" class=on><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/></svg>운영일지</a><button type="button" data-lsheet><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>더보기</button></nav><div class="lsbg" id="lsbg"></div><div class="lsheet" id="lsheet" role="dialog" aria-label="더보기"><div class="lsh"><h4>더보기</h4><button type="button" id="lsClose" aria-label="닫기"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="kcard"><span class="kic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></span><span class="ktx"><b>THE김프 카카오톡 오픈채팅</b>비밀번호 <code>thekimp</code></span><a href="https://open.kakao.com/o/grrBIdni" target="_blank" rel="noopener" data-pw="thekimp">참여하기</a></div><div class="srow"><a href="strategy"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/></svg>투자전략</a><a href="philosophy"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg>투자철학</a><a href="https://thekimp.co.kr" target="_blank" rel="noopener"><img src="logo-black.png" alt="">THE김프 ↗</a></div><div class="s1on1">풀오토가 궁금하시면<a href="https://open.kakao.com/o/sAzcT20i" target="_blank" rel="noopener">1:1 상담방 →</a></div></div><script>const SEARCH=[{"t": "김프매매가 처음이라면?", "l": "김프매매의 원리와 수익, 주의할 리스크까지. 이 글 한 편으로 큰 그림을 먼저 잡습니다.", "p": "김프매매 원리", "h": "start-here", "s": false}, {"t": "김프는 무엇이고 왜 생기나", "l": "같은 비트코인인데 왜 한국에서만 더 비쌀까요? 거래소마다 장부가 따로 있고, 돈이 국경을 자유롭게 못 넘기 때문입니다.", "p": "김프매매 원리", "h": "what-is-kimp", "s": false}, {"t": "김프 계산하는 법: 환율이 섞인 김프와 테더값", "l": "가격은 1원도 안 움직였는데 김프가 3%에서 6%대로 뛸 수 있습니다. 김프 안에 환율이 섞여 있기 때문입니다.", "p": "김프매매 원리", "h": "kimp-fx-vs-tether", "s": false}, {"t": "헷징: 가격이 움직여도 괜찮은 이유", "l": "김프매매는 코인을 사지만 가격 방향에 기대지 않습니다. 같은 수량을 반대 방향으로 한 번 더 잡아 두기 때문입니다.", "p": "김프매매 원리", "h": "hedging", "s": false}, {"t": "김프 수익의 원리", "l": "김프가 3%라서 3% 수익이 나는 게 아닙니다. 들어갈 때와 나올 때 김프가 얼마나 달라졌는지가 수익입니다.", "p": "김프매매 원리", "h": "entry-exit-gap", "s": false}, {"t": "김프매매의 핵심: 실제로 체결되는 김프", "l": "THE김프 외 김프 사이트에 뜬 김프는 방금 거래된 가격(체결가)으로 계산한 값입니다. 실제 주문은 지금 걸린 호가와 진입할 금액으로 체결되므로, 그 기준으로 김프를 다시 봐야 합니다.", "p": "김프매매 원리", "h": "kimp-on-screen-vs-filled", "s": false}, {"t": "김프매매에 드는 비용", "l": "주식을 사고팔 때 거래 비용이 드는 것처럼, 김프매매에도 비용이 듭니다. 수수료, 스프레드, 슬리피지까지 고려해 매매해야 합니다.", "p": "김프매매 원리", "h": "trading-costs", "s": false}, {"t": "펀딩비 읽는 법", "l": "해외 거래소에서 숏을 들고 있으면 하루에 몇 번씩 돈을 받거나 냅니다. 김프 진입 후 변동이 없어도 발생하는 두 번째 손익, 펀딩비입니다.", "p": "김프매매 원리", "h": "funding-rate", "s": false}, {"t": "레버리지와 청산", "l": "김프매매에서 레버리지는 수익을 키우는 도구라기보다 국내·해외 거래소에 돈을 나누는 비율입니다.", "p": "김프매매 원리", "h": "leverage-liquidation", "s": false}, {"t": "김프는 언제 커지고 언제 작아지나", "l": "김프는 짧게는 몇 초 단위로, 길게는 몇 달 단위로 변동합니다. 변동 주기마다 김프를 움직이는 요인이 다르고, 이를 알면 좋은 진입 기회가 왜 짧게 열렸다 닫히는지도 보입니다.", "p": "김프매매 원리", "h": "when-kimp-moves", "s": false}, {"t": "김프매매의 위험 정리", "l": "헷징을 했는데 왜 손실이 날 수 있을까요? 헷징은 가격 위험만 지울 뿐, 김프매매에도 주의해야 할 리스크가 남습니다. 무엇이 위험이고 어떻게 줄이는지 한곳에 모았습니다.", "p": "김프매매 원리", "h": "risks", "s": false}, {"t": "THE김프가 대신 해 주는 것", "l": "김프매매의 원리는 단순하지만, 매번 손으로 계산하고 두 거래소에 동시에 주문하기는 어렵습니다. THE김프가 어디까지 대신 하는지 정리했습니다.", "p": "김프매매 원리", "h": "what-thekimp-does", "s": false}, {"t": "시작 준비: 거래소 계정·API 연결과 보안", "l": "", "p": "커스텀 김프매매", "h": "kimp#custom", "s": true}, {"t": "코인 고르는 기준", "l": "", "p": "커스텀 김프매매", "h": "kimp#custom", "s": true}, {"t": "단일거래로 첫 헷징", "l": "", "p": "커스텀 김프매매", "h": "kimp#custom", "s": true}, {"t": "그리드거래로 구간 나눠 반복하기", "l": "", "p": "커스텀 김프매매", "h": "kimp#custom", "s": true}, {"t": "손절·알림·거래 중지 예약", "l": "", "p": "커스텀 김프매매", "h": "kimp#custom", "s": true}, {"t": "거래 내역·자산 현황·수익 통계 읽기", "l": "", "p": "커스텀 김프매매", "h": "kimp#custom", "s": true}, {"t": "흔한 실수와 오류 대응", "l": "", "p": "커스텀 김프매매", "h": "kimp#custom", "s": true}, {"t": "풀오토가 맡는 것과 맡지 않는 것", "l": "", "p": "풀오토 김프매매", "h": "kimp#fullauto", "s": true}, {"t": "무엇을 보고 들어가나: 평균보다 벌어진 김프", "l": "", "p": "풀오토 김프매매", "h": "kimp#fullauto", "s": true}, {"t": "한쪽만 체결되면? 양쪽 주문과 실패 처리", "l": "", "p": "풀오토 김프매매", "h": "kimp#fullauto", "s": true}, {"t": "코인 자동 선정", "l": "", "p": "풀오토 김프매매", "h": "kimp#fullauto", "s": true}, {"t": "펀딩비 가드: 한 번의 실패에서 배운 것", "l": "", "p": "풀오토 김프매매", "h": "kimp#fullauto", "s": true}, {"t": "일별 실현 손익은 매일 쌓이는데, 누적 수익은 왜 다를까요?", "l": "THE김프 운영 현황에는 일별 실현 손익과 누적 수익이 함께 나옵니다. 두 손익은 세는 범위가 다릅니다. 풀오토 계좌의 손익을 두 가지로 나눠 보면 차이가 어디서 생기는지 보입니다.", "p": "풀오토 김프매매", "h": "daily-vs-cumulative", "s": false}, {"t": "레버리지 관리: 청산 전에 먼저 줄인다", "l": "", "p": "풀오토 김프매매", "h": "kimp#fullauto", "s": true}, {"t": "내 돈은 내 계정에", "l": "", "p": "풀오토 김프매매", "h": "kimp#fullauto", "s": true}];</script><main class="lab"><div class="wrap"><div class="jhc"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/></svg></span><div><h1>THE김프 풀오토 1억 운영 계좌의 기록<span class="run">운영 중</span></h1><div class="sub">운영일지 · 2026.11.28 원금 1억 원으로 시작한 실계좌</div></div><a class="kakao" href="https://open.kakao.com/o/sAzcT20i" target="_blank" rel="noopener"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></i>카카오톡으로 풀오토 상담</a></div><div class="jsc"><div><div class="t">누적 수익</div><div class="v" id="jpnl">—</div><div class="s" id="jpnlS">원금 1억 원 대비</div></div><div><div class="t">누적 승률</div><div class="v" id="jwin">—</div><div class="s" id="jwinS">청산한 매매 기준</div></div><div class="pair"><div><div class="t">평균 익절</div><div class="v gain" id="javgW">—</div><div class="s" id="javgWS">거래 1건당</div></div><div><div class="t">평균 손절</div><div class="v loss" id="javgL">—</div><div class="s" id="javgLS">거래 1건당</div></div></div></div><section class="jcb"><div class="jch"><h3>누적 수익률</h3><span>매달 말일 08:00 마감 시점에 찍은 값 · 이번 달은 진행 중</span><a href="https://thekimp.co.kr/journal" target="_blank" rel="noopener">실시간 운영 현황 ↗</a></div><div class="jlg"><span><i class="dot"></i>월말 마감</span><span><i class="dash"></i><i class="lv"></i>이번 달 진행 중</span><span>점을 누르면 그 달 운영일지로</span></div><div class="jcum" id="jcum"></div><p class="jcn">원금 1억 원 대비 계좌 평가금 기준(THE김프 운영 현황과 같은 기준)이며, 과거 운영 기록은 미래 결과를 보장하지 않습니다.</p></section><div class="jfeed" id="jfeed"><div class="jfh"><h2>운영일지</h2><label class="jselw"><select id="jsel" aria-label="운영일지 달 고르기"><option>불러오는 중…</option></select></label></div><div id="jent"></div><p class="jai">운영일지는 운영 데이터를 AI로 정리하고, 글은 보트시스템이 직접 씁니다.</p></div></div></main><footer class="lab-foot"><div class="wrap"><div class="row"><a href="https://blog.naver.com/space--0" target="_blank" rel="noopener">보트시스템 블로그 ↗</a><a href="https://www.youtube.com/@kimp_kimzzi" target="_blank" rel="noopener">유튜브 김프 뜯는 김찌 ↗</a></div><div style="font-weight:700;color:var(--text);margin-bottom:6px">방향을 예측하는 대신, 원리를 설명하고 기록을 공개합니다.</div><div>THE김프 Lab은 김프의 원리와 데이터를 한곳에 모아 쉽게 풀어 보는 공간입니다. 이 사이트의 글과 데이터는 이해를 돕기 위한 정보이며 특정 코인의 매수·매도나 투자를 권유하지 않습니다. 운영 기록은 과거의 실제 결과이며 미래 수익을 보장하지 않습니다. 김프 역전·거래소 장애·강제청산 등으로 원금 손실이 날 수 있으며, 모든 매매는 본인 명의 계정에서 이뤄집니다. 투자 판단과 그 결과의 책임은 본인에게 있습니다.</div><div style="margin-top:6px">© THE김프 · 보트시스템 · 이 사이트의 글·그림·데이터는 THE김프의 저작물입니다. 허락 없이 복제·전재·재배포하거나 AI 학습에 쓸 수 없습니다.</div></div></footer><script>
 (function(){const s=document.querySelector('.lab-stick');if(!s)return;const f=()=>document.documentElement.style.setProperty('--stick',s.offsetHeight+'px');f();if(window.ResizeObserver)new ResizeObserver(f).observe(s);})();
 (function(){/* 상단 시세: THE김프 공개 API(상단과 같은 값·같은 모양). 실패하면 직전 값 유지, 마지막 성공에서 60초가 지나면 '—' (12-12 성훈)
  테더는 업비트↔빗썸 전환(THE김프와 같이 클릭), 김프 = 고른 거래소 테더 ÷ 환율 − 1 */
@@ -1071,19 +1152,7 @@ document.addEventListener('click',e=>{
  if(e.target.id==='lsbg'||e.target.closest('#lsClose')){close();return;}
  const pb=sh.contains(e.target)&&e.target.closest('.part>button');if(pb){pb.parentElement.classList.toggle('open');}});
 addEventListener('keydown',e=>{if(e.key==='Escape')close();});})();
-</script><script>document.addEventListener('journal',()=>{const j=window.JOURNAL;
-const rows=j.history.map(h=>({m:h.month.slice(0,7),o:h.opening_equity,e:h.equity,n:h.count,run:false}));
-rows.push({m:j.selected.month.slice(0,7),o:j.selected.opening_equity,e:j.selected.equity,n:(j.selected.monthly||{}).count||0,run:true});
-const P=rows.map(r=>r.e-r.o),pm=Math.max(0,...P),nm=Math.max(0,...P.map(v=>-v)),tot=Math.max(1,pm+nm);
-const box=document.getElementById('mbars'),H=box.clientHeight-44,zero=22+H*pm/tot;
-let g='<div class="zero" style="top:'+zero+'px"></div>',x='';
-rows.forEach((r,i)=>{const v=P[i],h=Math.max(3,Math.abs(v)/tot*H),c=v>=0?'g':'l';
- const won=(v>=0?'+':'−')+Math.round(Math.abs(v)).toLocaleString('ko-KR')+'원';
- const st=v>=0?'position:absolute;bottom:'+(box.clientHeight-zero)+'px;height:'+h+'px':'position:absolute;top:'+zero+'px;height:'+h+'px';
- const ls=v>=0?'bottom:'+(box.clientHeight-zero+h+4)+'px':'top:'+(zero+h+4)+'px';
- g+='<div class="m"><div class="bar '+c+(r.run?' run':'')+'" style="'+st+'"></div><span class="lab '+(v>=0?'gain':'loss')+'" style="'+ls+'">'+won+'</span></div>';
- x+='<span>'+r.m.replace('-','.')+(r.run?' (진행 중)':'')+'</span>';});
-box.innerHTML=g;document.getElementById('mx').innerHTML=x;});</script><script>
+</script><script>
 (async function(){
 const won=v=>(v>=0?'+':'−')+Math.round(Math.abs(v)).toLocaleString('ko-KR')+'원';
 const pct=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(2)+'%';
@@ -1100,6 +1169,112 @@ try{const r=await fetch("https://thekimp.co.kr/api/insight/journal",{cache:'no-s
  window.JOURNAL=j;document.dispatchEvent(new Event('journal'));
 }catch(e){set('pnl','운영 현황에서 확인');}
 })();
+</script><script>
+(function(){
+const POSTS={},FIRST="2026-12",PAGE="https://thekimp.co.kr/journal";
+const pct=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(2)+'%';
+const won=v=>(v>=0?'+':'−')+Math.round(Math.abs(v)).toLocaleString('ko-KR')+'원';
+const cls=v=>v>=0?'gain':'loss';
+const mName=m=>(+m.slice(5,7))+'월',mFull=m=>m.slice(0,4)+'년 '+mName(m);
+const kst=t=>new Date(new Date(t).getTime()+9*3600e3);
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D=null;
+function setv(id,t,c){const e=$(id);if(!e)return;e.textContent=t;if(c){e.classList.remove('gain','loss');e.classList.add(c);}}
+function niceStep(r){for(const s of [0.25,0.5,1,2,2.5,5,10])if(r/s<=6)return s;return 20;}
+function draw(){
+  if(!D)return;const box=$('jcum'),wide=innerWidth>760,P=D.pts,chips=wide;
+  const W=box.clientWidth,H=wide?320:250,L=52,R=78,T=chips?48:26,B=38;
+  const n=Math.ceil(P[P.length-1].x-1e-9),X=x=>L+(x/Math.max(1,n))*(W-L-R);
+  const vs=P.map(p=>p.v);let lo=Math.min(0,...vs),hi=Math.max(0.5,...vs);
+  const st=niceStep(hi-lo);lo=Math.floor(lo/st)*st;hi=Math.ceil((hi+st*0.15)/st)*st;
+  const Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+  const xl=k=>k?mName(D.axis[k-1])+' 말':D.startLabel+' 시작';
+  let g='';
+  if(D.hl!=null)g+=`<rect x="${X(D.hl-1)}" y="${T-10}" width="${X(D.hl)-X(D.hl-1)}" height="${H-T-B+10}" fill="#F8EBBF" rx="8"/>`;
+  for(let v=lo;v<=hi+1e-9;v+=st){const y=Y(v),z=Math.abs(v)<1e-9;
+    g+=`<line x1="${L}" x2="${W-R+24}" y1="${y}" y2="${y}" stroke="${z?'#16140F':'#E0D8C4'}" stroke-width="${z?1.2:1}" ${z?'':'stroke-dasharray="2 4"'}/>`;
+    g+=`<text x="${L-10}" y="${y+4}" text-anchor="end" font-size="11.5" fill="#7A7463">${z?'0%':(v>0?'+':'−')+Math.abs(v).toFixed(st<1?1:0)+'%'}</text>`;}
+  for(let k=0;k<=n;k++)g+=`<text x="${X(k)}" y="${H-12}" text-anchor="middle" font-size="11.5" fill="#5F5A4D" font-weight="${k?700:600}">${xl(k)}</text>`;
+  const closed=P.filter(p=>p.kind!=='live'),lastP=P[P.length-1],live=lastP.kind==='live'?lastP:null,lc=closed[closed.length-1];
+  const line=closed.map((p,i)=>(i?'L':'M')+X(p.x)+' '+Y(p.v)).join(' ');
+  if(closed.length>1)g+=`<path d="${line} L${X(lc.x)} ${Y(0)} L${X(0)} ${Y(0)} Z" fill="#F2D16B" fill-opacity=".38"/>`;
+  if(live)g+=`<path d="M${X(lc.x)} ${Y(lc.v)} L${X(live.x)} ${Y(live.v)} L${X(live.x)} ${Y(0)} L${X(lc.x)} ${Y(0)} Z" fill="#F2D16B" fill-opacity=".2"/>`;
+  if(closed.length>1)g+=`<path d="${line}" fill="none" stroke="#16140F" stroke-width="2.2" stroke-linejoin="round"/>`;
+  if(live)g+=`<path d="M${X(lc.x)} ${Y(lc.v)} L${X(live.x)} ${Y(live.v)}" fill="none" stroke="#16140F" stroke-width="2" stroke-dasharray="5 5"/>`;
+  if(chips)closed.forEach(p=>{if(!p.chips||!p.chips.length)return;const t=esc(p.chips[0]),w=p.chips[0].length*11.5+18,cx=X(p.x),cy=Y(p.v)-26;
+    g+=`<rect x="${cx-w/2}" y="${cy-11}" width="${w}" height="22" rx="11" fill="#FBF8F1" stroke="${p.dip?'#16140F':'#C9BFA6'}" ${p.dip?'stroke-dasharray="3 3"':''}/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5F5A4D">${t}</text>`;});
+  P.forEach(p=>{const cx=X(p.x),cy=Y(p.v);
+    if(p.kind==='live')g+=`<circle cx="${cx}" cy="${cy}" r="11" fill="#F2D16B" opacity=".45"><animate attributeName="r" values="7;13;7" dur="2.2s" repeatCount="indefinite"/></circle><circle cx="${cx}" cy="${cy}" r="6" fill="#F2D16B" stroke="#16140F" stroke-width="2"/>`;
+    else if(p.kind==='start')g+=`<circle cx="${cx}" cy="${cy}" r="5" fill="#16140F"/>`;
+    else if(p.dip)g+=`<circle cx="${cx}" cy="${cy}" r="5" fill="#F6F1E7" stroke="#16140F" stroke-width="2"/>`;
+    else g+=`<circle cx="${cx}" cy="${cy}" r="5.5" fill="#16140F" stroke="#FBF8F1" stroke-width="2"/>`;});
+  const lab=(p,txt,dy,anchor,dx)=>{g+=`<text x="${X(p.x)+dx}" y="${Y(p.v)+dy}" text-anchor="${anchor}" font-size="${p.kind==='live'?15:12.5}" font-weight="800" fill="${p.v>=0?'#C21725':'#145EC1'}" style="font-variant-numeric:tabular-nums">${txt}</text>`;};
+  if(lc.kind==='close')lab(lc,pct(lc.v),chips?22:-12,'middle',0);
+  if(live){lab(live,pct(live.v),5,'start',14);g+=`<text x="${X(live.x)+14}" y="${Y(live.v)+21}" font-size="11" fill="#7A7463" font-weight="700">진행 중</text>`;}
+  if(live&&live.x<n)g+=`<line x1="${X(n)}" x2="${X(n)}" y1="${T}" y2="${H-B}" stroke="#C9BFA6" stroke-dasharray="3 4"/><text x="${X(n)-6}" y="${H-B-8}" text-anchor="end" font-size="11" fill="#7A7463">${mName(D.live.m)} 말 마감 자리</text>`;
+  g+=`<line class="guide" y1="${T-6}" y2="${H-B}" stroke="#16140F" stroke-opacity=".35" visibility="hidden"/><rect class="hit" x="${L-20}" y="0" width="${W-L-R+60}" height="${H}" fill="transparent" style="cursor:pointer"/>`;
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" xmlns="http://www.w3.org/2000/svg">${g}</svg><div class="tip"></div>`;
+  const svg=box.querySelector('svg'),tip=box.querySelector('.tip'),guide=svg.querySelector('.guide'),hit=svg.querySelector('.hit');let picked=null;
+  const show=cx=>{let b=P[0];P.forEach(p=>{if(Math.abs(X(p.x)-cx)<Math.abs(X(b.x)-cx))b=p;});picked=b.m||null;
+    guide.setAttribute('x1',X(b.x));guide.setAttribute('x2',X(b.x));guide.setAttribute('visibility','visible');
+    tip.innerHTML=`<small>${b.label}</small><b class="${cls(b.v)}">누적 ${pct(b.v)}</b>${b.chips&&b.chips.length?`<small>${b.chips.map(esc).join(' · ')}</small>`:''}${b.sub?`<small>${esc(b.sub)}</small>`:''}${b.m?'<small>눌러서 이 달 운영일지 보기</small>':''}`;
+    tip.style.left=Math.min(W-110,Math.max(110,X(b.x)))+'px';tip.style.top=Y(b.v)+'px';tip.style.opacity=1;};
+  const pos=e=>{const r=svg.getBoundingClientRect();return((e.touches?e.touches[0].clientX:e.clientX)-r.left)*(W/r.width);};
+  hit.addEventListener('mousemove',e=>show(pos(e)));
+  hit.addEventListener('touchstart',e=>show(pos(e)),{passive:true});
+  hit.addEventListener('mouseleave',()=>{tip.style.opacity=0;guide.setAttribute('visibility','hidden');});
+  hit.addEventListener('click',()=>{if(picked){render(picked);$('jfeed').scrollIntoView({behavior:'smooth',block:'start'});}});
+}
+function render(m){
+  const isLive=m===D.live.m,i=D.closes.findIndex(c=>c.m===m);
+  if(!isLive&&i<0)m=D.live.m;
+  let h;
+  if(m===D.live.m){
+    h=`<div class="jent pend"><div class="jeh"><h3>${mFull(m)} 운영일지</h3><span class="jst">진행 중</span><span class="jcv">지금까지 누적 <b class="${cls(D.live.v)}">${pct(D.live.v)}</b></span></div>
+    <b class="jpt">${D.cutText} 마감 후 정리해 올립니다</b>
+    <p>마감 전까지 누적 수익과 그래프는 실시간으로 반영됩니다. 마감되면 한 달 동안 김프매매를 하며 있었던 뉴스와 운영하며 적어 둔 일들을 정리해 이 자리에 기록합니다.</p>
+    <span class="jwhen">매달 말일 08:00 마감 · 보트시스템</span></div>`;
+    D.hl=null;
+  }else{
+    const c=D.closes[i];
+    h=`<div class="jent"><div class="jeh"><h3>${mFull(m)} 운영일지</h3><span class="jst done">마감</span><span class="jcv">${mName(m)} 말 누적 <b class="${cls(c.v)}">${pct(c.v)}</b></span></div>
+    ${c.line?`<p class="jline">${esc(c.line)}</p>`:''}
+    ${c.chips.length?`<div class="jchips">${c.chips.map((x,k)=>`<span class="${c.dip&&!k?'dip':''}">${esc(x)}</span>`).join('')}</div>`:''}
+    ${c.html?`<div class="jbody">${c.html}</div>`:`<p class="jwait">${mName(m)} 운영일지를 정리하고 있습니다. 곧 이 자리에 올라옵니다.</p>`}</div>`;
+    D.hl=i+1;
+  }
+  $('jent').innerHTML=h;$('jsel').value=m;draw();
+  try{const u=new URL(location);if(m===D.live.m)u.searchParams.delete('m');else u.searchParams.set('m',m);history.replaceState(null,'',u);}catch(e){}
+}
+document.addEventListener('journal',()=>{
+  const j=window.JOURNAL,s=j.selected,L=s.lifetime||{},base=j.baseline.initial_krw;
+  const closes=(j.history||[]).filter(h=>h.month.slice(0,7)>=FIRST).map(h=>({m:h.month.slice(0,7),v:(h.equity/base-1)*100}));
+  closes.forEach((c,i)=>{const p=POSTS[c.m]||{};c.line=p.line||'';c.chips=p.chips||[];c.html=p.html||'';c.dip=c.v<(i?closes[i-1].v:0);});
+  const live={m:s.month.slice(0,7),v:(s.equity/base-1)*100};
+  const segS=new Date(closes.length?j.last_cutoff:j.baseline.started_at),segE=new Date(j.next_cutoff||s.cutoff);
+  const frac=Math.min(.97,Math.max(.04,(Date.now()-segS)/(segE-segS)));
+  const sd=kst(j.baseline.started_at),ce=kst(segE),nowK=kst(Date.now());
+  const startLabel=(sd.getUTCMonth()+1)+'.'+String(sd.getUTCDate()).padStart(2,'0');
+  const pts=[{x:0,v:0,kind:'start',label:'운영 시작 · '+startLabel,sub:'원금 1억 원, 0%에서 출발'}];
+  closes.forEach((c,i)=>pts.push({x:i+1,v:c.v,kind:'close',m:c.m,label:mFull(c.m)+' 말 마감',sub:c.line,chips:c.chips,dip:c.dip}));
+  pts.push({x:closes.length+frac,v:live.v,kind:'live',m:live.m,label:mName(live.m)+' '+nowK.getUTCDate()+'일 · 진행 중',sub:'마감 때 이 자리에 점이 찍힙니다'});
+  D={closes,live,pts,startLabel,axis:[...closes.map(c=>c.m),live.m],hl:null,
+     cutText:(ce.getUTCMonth()+1)+'월 '+ce.getUTCDate()+'일 '+String(ce.getUTCHours()).padStart(2,'0')+':00'};
+  const pnl=s.equity-base,kd=t=>Math.floor((new Date(t).getTime()+9*3600e3)/864e5),days=kd(Date.now())-kd(j.baseline.started_at)+1;
+  setv('jpnl',won(pnl),cls(pnl));setv('jpnlS',`${pct(pnl/base*100)} · 원금 1억 원 대비 · 운영 ${days}일째`);
+  if(L.count){setv('jwin',(L.wins/L.count*100).toFixed(1)+'%');setv('jwinS',`청산 ${L.count.toLocaleString()}건 · ${L.wins.toLocaleString()}승 ${L.losses.toLocaleString()}패`);}
+  if(L.wins){setv('javgW',won(L.gain/L.wins),'gain');setv('javgWS',`거래 1건당 · ${L.wins.toLocaleString()}건`);}
+  if(L.losses){setv('javgL',won(L.loss/L.losses),'loss');setv('javgLS',`거래 1건당 · ${L.losses.toLocaleString()}건`);}
+  $('jsel').innerHTML=[`<option value="${live.m}">${mFull(live.m)} · 진행 중</option>`,...[...closes].reverse().map(c=>`<option value="${c.m}">${mFull(c.m)} · ${pct(c.v)}</option>`)].join('');
+  $('jsel').onchange=e=>render(e.target.value);
+  let want=null;try{want=new URL(location).searchParams.get('m');}catch(e){}
+  render(want||live.m);
+  let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(draw,120);});
+});
+setTimeout(()=>{if(!D){$('jcum').innerHTML=`<p class="jcn">운영 현황을 불러오지 못했습니다. <a href="${PAGE}" target="_blank" rel="noopener" style="font-weight:700">THE김프 운영 현황에서 확인 ↗</a></p>`;}},10000);
+})();
 </script>
+
 </body>
 </html>
