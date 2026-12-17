@@ -516,6 +516,15 @@ body.sheet-open .sheet,body.sheet-open .sheet-bg{display:block}
  .vfig .v-dvr{grid-template-columns:50px minmax(0,1fr);gap:6px}.vfig .v-dvb,.vfig .v-dvk{font-size:11.5px}
  .vfig .v-rk{grid-template-columns:1fr;gap:4px}
 }
+/* 12-17 모바일 점검: 6장 현재가 캡처 크기, 5장 촘촘한 표, 7장 수수료 표 머리 */
+.vfig .v-shotl{display:flex;flex-direction:column;gap:6px}
+.vfig .v-shotl img{display:block;width:220px;max-width:100%;border-radius:10px;border:1px solid var(--line)}
+.post .vfig .v-cmp thead th small{display:block;font-weight:500;font-size:11.5px;opacity:.8}
+@media (max-width:520px){
+ .vfig .v-shotl{flex-direction:row;align-items:center;gap:12px}
+ .vfig .v-shotl img{width:150px;flex:0 0 auto}
+ .post .vfig .v-tb.v-tight th,.post .vfig .v-tb.v-tight td{padding:7px 5px;font-size:12px;word-break:keep-all}
+}
 /* 12-17 9장(레버리지): 배수 비교 카드 v-lv · 돈 구성 막대 v-mb · 격리/교차 v-mg */
 .vfig .v-lv{display:flex;flex-direction:column;gap:10px}
 .vfig .v-lvc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}

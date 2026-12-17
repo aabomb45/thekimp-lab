@@ -514,6 +514,15 @@ body.sheet-open .sheet,body.sheet-open .sheet-bg{display:block}
  .vfig .v-dvr{grid-template-columns:50px minmax(0,1fr);gap:6px}.vfig .v-dvb,.vfig .v-dvk{font-size:11.5px}
  .vfig .v-rk{grid-template-columns:1fr;gap:4px}
 }
+/* 12-17 모바일 점검: 6장 현재가 캡처 크기, 5장 촘촘한 표, 7장 수수료 표 머리 */
+.vfig .v-shotl{display:flex;flex-direction:column;gap:6px}
+.vfig .v-shotl img{display:block;width:220px;max-width:100%;border-radius:10px;border:1px solid var(--line)}
+.post .vfig .v-cmp thead th small{display:block;font-weight:500;font-size:11.5px;opacity:.8}
+@media (max-width:520px){
+ .vfig .v-shotl{flex-direction:row;align-items:center;gap:12px}
+ .vfig .v-shotl img{width:150px;flex:0 0 auto}
+ .post .vfig .v-tb.v-tight th,.post .vfig .v-tb.v-tight td{padding:7px 5px;font-size:12px;word-break:keep-all}
+}
 /* 12-17 9장(레버리지): 배수 비교 카드 v-lv · 돈 구성 막대 v-mb · 격리/교차 v-mg */
 .vfig .v-lv{display:flex;flex-direction:column;gap:10px}
 .vfig .v-lvc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
@@ -1031,9 +1040,9 @@ body.ls-open .lnav{z-index:72}
 <div class="v-cap">수익 = 탈출 김프 − 진입 김프 · 검은 막대 = 진입할 때의 김프</div>
 </div></figure></div></div></div><div class="q v2" id="q2"><span class="qn">Q2.</span><h2><img src="av-kimzzi.png" alt="김찌">실제로 계산하면 얼마나 남아요?</h2></div><div class="ans"><div class="who"><img src="av-bot.png" alt="">보트의 답</div><div class="it"><span class="n">2-1</span><div><p><strong>환율을 1,400원으로 고정하고, 해외 가격이 10달러인 코인으로 예시를 들어 보겠습니다.</strong> 김프가 0%라면 국내 가격은 14,000원입니다.</p></div></div><div class="it"><span class="n">2-2</span><div><p><strong>김프 1%일 때 들어갑니다.</strong> 국내에서 14,140원에 사고, 해외에서 같은 수량을 10달러에 숏(가격이 내리면 수익이 발생하는 포지션)으로 잡습니다.</p></div></div><div class="it"><span class="n">2-3</span><div><p><strong>해외 가격은 그대로 10달러인데 김프가 3%가 되면 국내 가격은 14,420원입니다.</strong> 이때 양쪽을 닫습니다.</p><figure class="vfig" role="group" aria-label="진입·탈출 때 국내·해외 가격과 손익 표"><div class="v-box">
 <div class="v-bt">김프 1%에 진입, 3%에 탈출 <small>코인 1개 · 환율 1,400원 고정</small></div>
-<table class="v-tb v-ba"><thead><tr><th style="width:25%"></th><th style="text-align:right">진입</th><th style="text-align:right">탈출</th><th style="text-align:right;width:22%">손익</th></tr></thead><tbody>
-<tr><td>국내 매수</td><td class="v-num">14,140원</td><td class="v-num">14,420원</td><td class="v-num" style="white-space:nowrap">+280원</td></tr>
-<tr><td>해외 숏</td><td class="v-num">10달러</td><td class="v-num">10달러</td><td class="v-num">0원</td></tr>
+<table class="v-tb v-ba v-tight"><thead><tr><th style="width:22%"></th><th style="text-align:right">진입</th><th style="text-align:right">탈출</th><th style="text-align:right;width:20%">손익</th></tr></thead><tbody>
+<tr><td>국내 매수</td><td class="v-num" style="white-space:nowrap">14,140원</td><td class="v-num" style="white-space:nowrap">14,420원</td><td class="v-num" style="white-space:nowrap">+280원</td></tr>
+<tr><td>해외 숏</td><td class="v-num" style="white-space:nowrap">10달러</td><td class="v-num" style="white-space:nowrap">10달러</td><td class="v-num" style="white-space:nowrap">0원</td></tr>
 </tbody></table>
 <div class="v-res">280원 ÷ 14,140원 ≈ 1.98% <span class="v-pill">거의 2%</span></div>
 </div></figure></div></div><div class="it"><span class="n">2-4</span><div><p><strong>국내 거래소에서 5천만 원어치를 샀다면 비용을 빼기 전 약 99만 원이 남습니다.</strong> 김프 차이 2%p가 거의 그대로 국내 거래소 금액에 붙은 셈입니다. 여기서 수수료 같은 비용을 빼야 실제 수익이 되고, 비용은 <a href="trading-costs">7장 김프매매에 드는 비용</a>에서 자세히 다룹니다.</p></div></div></div><div class="q v2" id="q3"><span class="qn">Q3.</span><h2><img src="av-kimzzi.png" alt="김찌">김프는 국내 가격이 움직여서 바뀌나요, 해외 가격이 움직여서 바뀌나요?</h2></div><div class="ans"><div class="who"><img src="av-bot.png" alt="">보트의 답</div><div class="it"><span class="n">3-1</span><div><p><strong>둘 다 가능하고, 어느 쪽이든 수익은 거의 같습니다.</strong> 어느 쪽 가격이 움직였는지에 따라 수익이 생기는 쪽만 달라집니다.</p></div></div><div class="it"><span class="n">3-2</span><div><p><strong>한국에서 사려는 사람이 몰려 국내 가격이 오르면, 국내 거래소에서 산 코인에서 수익이 납니다.</strong> 숏 쪽은 그대로입니다. 앞의 예가 이 경우로, 1개당 280원입니다.</p></div></div><div class="it"><span class="n">3-3</span><div><p><strong>해외에서 팔려는 사람이 몰려 해외 가격이 내려가면, 해외 숏에서 수익이 납니다.</strong> 국내 14,140원은 그대로이고 해외가 약 9.81달러로 내려가 김프가 3%가 되면, 숏에서 1개당 약 272원이 생깁니다.</p><figure class="vfig" role="group" aria-label="국내 가격이 오를 때와 해외 가격이 내릴 때 비교"><table class="v-tb v-cmp"><thead><tr><th style="width:24%"></th><th>국내 가격이 오를 때</th><th>해외 가격이 내릴 때</th></tr></thead><tbody>

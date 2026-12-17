@@ -514,6 +514,15 @@ body.sheet-open .sheet,body.sheet-open .sheet-bg{display:block}
  .vfig .v-dvr{grid-template-columns:50px minmax(0,1fr);gap:6px}.vfig .v-dvb,.vfig .v-dvk{font-size:11.5px}
  .vfig .v-rk{grid-template-columns:1fr;gap:4px}
 }
+/* 12-17 모바일 점검: 6장 현재가 캡처 크기, 5장 촘촘한 표, 7장 수수료 표 머리 */
+.vfig .v-shotl{display:flex;flex-direction:column;gap:6px}
+.vfig .v-shotl img{display:block;width:220px;max-width:100%;border-radius:10px;border:1px solid var(--line)}
+.post .vfig .v-cmp thead th small{display:block;font-weight:500;font-size:11.5px;opacity:.8}
+@media (max-width:520px){
+ .vfig .v-shotl{flex-direction:row;align-items:center;gap:12px}
+ .vfig .v-shotl img{width:150px;flex:0 0 auto}
+ .post .vfig .v-tb.v-tight th,.post .vfig .v-tb.v-tight td{padding:7px 5px;font-size:12px;word-break:keep-all}
+}
 /* 12-17 9장(레버리지): 배수 비교 카드 v-lv · 돈 구성 막대 v-mb · 격리/교차 v-mg */
 .vfig .v-lv{display:flex;flex-direction:column;gap:10px}
 .vfig .v-lvc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
@@ -1024,7 +1033,13 @@ body.ls-open .lnav{z-index:72}
 <div class="v-rk"><span class="v-rkt">들어가고 나올 때마다</span><div class="v-chips"><span class="v-on">거래 수수료</span><span class="v-on">스프레드</span><span class="v-on">슬리피지</span></div></div>
 <div class="v-rk"><span class="v-rkt">포지션을 들고 있는 동안</span><div class="v-chips"><span>펀딩비<small>플러스면 수익</small></span></div></div>
 <div class="v-rk"><span class="v-rkt">두 거래소 돈을 다시 맞출 때</span><div class="v-chips"><span>자금 이동 비용</span></div></div>
-</div></figure></div></div></div><div class="q v2" id="q2"><span class="qn">Q2.</span><h2><img src="av-kimzzi.png" alt="김찌">수수료는 얼마예요?</h2></div><div class="ans"><div class="who"><img src="av-bot.png" alt="">보트의 답</div><div class="it"><span class="n">2-1</span><div><p><strong>수수료는 거래소마다, 주문 방식마다 다릅니다.</strong> 호가창에 주문을 걸어 두고 기다리는 쪽을 메이커, 걸려 있는 주문을 바로 사거나 파는 쪽을 테이커라고 합니다. 김프매매는 양쪽을 동시에 잡아야 해서 테이커 수수료로 계산합니다.</p><figure><table><thead><tr><th>구분</th><th>메이커(걸어 두는 주문)</th><th>테이커(바로 체결되는 주문)</th></tr></thead><tbody><tr><td>국내 거래소</td><td>0.04~0.05%</td><td>0.04~0.05%</td></tr><tr><td>해외 거래소(선물)</td><td>0.02%</td><td>0.05~0.055%</td></tr></tbody><caption>표: 대표 수수료(2026년 4월 기준). 거래소·회원 등급·쿠폰·이벤트에 따라 다르고, 바뀔 수 있습니다</caption></table></figure></div></div><div class="it"><span class="n">2-2</span><div><p><strong>김프매매는 한 번 들어갔다 나올 때 모두 네 번 체결됩니다.</strong> 들어갈 때 국내 매수와 해외 숏, 나올 때 국내 매도와 해외 숏 정리입니다. 국내·해외 모두 0.05%로 예시를 들면 왕복 약 0.2%입니다.</p><figure class="vfig" role="group" aria-label="네 번 체결 수수료 합계"><div class="v-box">
+</div></figure></div></div></div><div class="q v2" id="q2"><span class="qn">Q2.</span><h2><img src="av-kimzzi.png" alt="김찌">수수료는 얼마예요?</h2></div><div class="ans"><div class="who"><img src="av-bot.png" alt="">보트의 답</div><div class="it"><span class="n">2-1</span><div><p><strong>수수료는 거래소마다, 주문 방식마다 다릅니다.</strong> 호가창에 주문을 걸어 두고 기다리는 쪽을 메이커, 걸려 있는 주문을 바로 사거나 파는 쪽을 테이커라고 합니다. 김프매매는 양쪽을 동시에 잡아야 해서 테이커 수수료로 계산합니다.</p><figure class="vfig" role="group" aria-label="국내·해외 거래소의 메이커·테이커 대표 수수료"><div class="v-box">
+<table class="v-tb v-cmp v-tight"><colgroup><col style="width:25%"><col><col></colgroup><thead><tr><th>구분</th><th>메이커<br><small>걸어 두는 주문</small></th><th>테이커<br><small>바로 체결되는 주문</small></th></tr></thead><tbody>
+<tr><th>국내 거래소</th><td class="v-num" style="text-align:left;white-space:nowrap">0.04~0.05%</td><td class="v-num" style="text-align:left;white-space:nowrap">0.04~0.05%</td></tr>
+<tr><th>해외 거래소<br>(선물)</th><td class="v-num" style="text-align:left;white-space:nowrap">0.02%</td><td class="v-num" style="text-align:left;white-space:nowrap">0.05~0.055%</td></tr>
+</tbody></table>
+<div class="v-cap">대표 수수료(2026년 4월 기준). 거래소·회원 등급·쿠폰·이벤트에 따라 다르고, 바뀔 수 있습니다.</div>
+</div></figure></div></div><div class="it"><span class="n">2-2</span><div><p><strong>김프매매는 한 번 들어갔다 나올 때 모두 네 번 체결됩니다.</strong> 들어갈 때 국내 매수와 해외 숏, 나올 때 국내 매도와 해외 숏 정리입니다. 국내·해외 모두 0.05%로 예시를 들면 왕복 약 0.2%입니다.</p><figure class="vfig" role="group" aria-label="네 번 체결 수수료 합계"><div class="v-box">
 <div class="v-chips" style="justify-content:center"><span>국내 매수 <small>0.05%</small></span><i>+</i><span>해외 숏 <small>0.05%</small></span><i>+</i><span>국내 매도 <small>0.05%</small></span><i>+</i><span>해외 숏 정리 <small>0.05%</small></span><i>=</i><span class="v-on">왕복 약 0.2%</span></div>
 </div></figure></div></div><div class="it"><span class="n">2-3</span><div><p><strong>THE김프의 거래 내역 손익과 수익 통계는 양쪽 거래소 수수료를 모두 뺀 순수익입니다.</strong> 거래소에서 받아온 실제 수수료로 계산하고, 그 값을 받아오지 못했을 때만 계정 설정의 기본 수수료율을 씁니다.</p></div></div></div><div class="q v2" id="q3"><span class="qn">Q3.</span><h2><img src="av-kimzzi.png" alt="김찌">그럼 김프가 몇 % 움직여야 남아요?</h2></div><div class="ans"><div class="who"><img src="av-bot.png" alt="">보트의 답</div><div class="it"><span class="n">3-1</span><div><p><strong>어떤 김프를 보고 매매하느냐에 따라 고려할 비용이 다릅니다.</strong> 방금 거래된 가격(체결가)으로 계산한 김프인지, 실제로 체결될 호가로 계산한 김프인지에 따라 달라집니다.</p></div></div><div class="it"><span class="n">3-2</span><div><p><strong>일반 김프 사이트에 뜬 김프(체결가 김프)로 매매한다면, 수수료 0.2%에 스프레드와 슬리피지까지 고려해야 합니다.</strong> 6장의 670원 코인(사고파는 호가 차이 1원, 호가비율 약 0.15%)으로 예시를 들어 보겠습니다.</p><figure class="vfig" role="group" aria-label="어떤 김프로 매매하느냐에 따라 진입~탈출 김프 차이에 담아야 하는 거래비용과 목표 수익 비교 막대"><div class="v-box">
 <div class="v-bt">진입~탈출 김프 차이에 담아야 하는 것 <small>거래비용 + 목표 수익</small></div>
