@@ -531,6 +531,9 @@ body.sheet-open .sheet,body.sheet-open .sheet-bg{display:block}
 .vfig .v-mb .v-ms{background:var(--soft);color:var(--sub)}
 .vfig .v-mb .v-mx{background:repeating-linear-gradient(135deg,var(--cream,#F6F1E7) 0 5px,var(--soft) 5px 10px);color:var(--sub);border-left:2px dashed var(--faint)}
 .vfig .v-mb.v-nob{border:0;background:transparent}
+.vfig .v-sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--ink,#16140F)}
+.vfig .v-sw.v-ky{background:var(--butter,#F2D16B)}
+.vfig .v-sw.v-kx{background:repeating-linear-gradient(135deg,var(--cream,#F6F1E7) 0 3px,var(--faint) 3px 5px);border:1px dashed var(--faint)}
 .vfig .v-mg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .vfig .v-mgc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
 .vfig .v-mgt{font-size:14px;font-weight:900}
@@ -1055,14 +1058,15 @@ body.ls-open .lnav{z-index:72}
 <div class="v-bt">1억 원 · 4배로 운영하다 숏이 청산되면 <small>예시 · 수수료 제외</small></div>
 <div class="v-lv">
 <div class="v-lvc"><div class="v-lvh"><b>① 진입</b><span>헷징 중 · 가격이 움직여도 합계는 그대로</span></div>
-<div class="v-mb"><div class="v-mk" style="width:80%">국내 코인 8,000만</div><div class="v-my" style="flex:1">해외 담보 2,000만</div></div>
-<div class="v-res" style="justify-content:flex-end;margin-top:6px">합계 <b>1억 원</b></div></div>
+<div class="v-mb"><div class="v-mk" style="width:80%">국내 코인 8,000만</div><div class="v-my" style="flex:1"></div></div>
+<div class="v-res" style="justify-content:space-between;margin-top:6px"><span class="v-mut"><i class="v-sw v-ky"></i>해외 담보 2,000만</span><span>합계 <b>1억 원</b></span></div></div>
 <div class="v-lvc"><div class="v-lvh"><b>② 가격 약 24% 상승 → 숏 청산</b><span>이 순간엔 거의 본전 · 헷징이 풀림</span></div>
 <div class="v-mb"><div class="v-mk" style="width:99%">국내 코인 약 9,900만</div><div class="v-mx" style="flex:1"></div></div>
-<div class="v-res" style="justify-content:flex-end;margin-top:6px">합계 <b>약 9,900만 원</b> <span class="v-pill v-soft">해외 담보 0원</span></div></div>
+<div class="v-res" style="justify-content:space-between;margin-top:6px"><span class="v-mut">해외 담보 0원</span><span>합계 <b>약 9,900만 원</b></span></div></div>
 <div class="v-lvc v-hot"><div class="v-lvh"><b>③ 가격이 진입할 때로 돌아오면</b><span>막아 줄 숏이 없음</span></div>
-<div class="v-mb"><div class="v-mk" style="width:80%">국내 코인 8,000만</div><div class="v-mx" style="flex:1">사라진 2,000만</div></div>
-<div class="v-res" style="justify-content:flex-end;margin-top:6px">합계 <b>8,000만 원</b> <span class="v-pill">−2,000만 원 · 원금의 20%</span></div></div>
+<div class="v-mb"><div class="v-mk" style="width:80%">국내 코인 8,000만</div><div class="v-mx" style="flex:1"></div></div>
+<div class="v-res" style="justify-content:space-between;margin-top:6px"><span class="v-mut"><i class="v-sw v-kx"></i>사라진 해외 담보 2,000만</span><span>합계 <b>8,000만 원</b></span></div>
+<div class="v-res" style="justify-content:flex-end;margin-top:6px"><span class="v-pill">−2,000만 원 · 원금의 20%</span></div></div>
 </div>
 <div class="v-cap">②부터는 국내 거래소에서 코인을 그냥 사 둔 것과 같습니다. 가격이 오르면 수익, 내리면 손실이 그대로 생깁니다.</div>
 </div></figure></div></div></div><div class="react"><img src="av-kimzzi.png" alt=""><div class="bub"><b>김찌</b>숏이 사라지는 순간부터 김프매매가 아니라 그냥 코인을 들고 있는 거네요.</div></div><div class="q v2" id="q5"><span class="qn">Q5.</span><h2><img src="av-kimzzi.png" alt="김찌">그럼 몇 배로, 어떻게 지켜요?</h2></div><div class="ans"><div class="who"><img src="av-bot.png" alt="">보트의 답</div><div class="it"><span class="n">5-1</span><div><p><strong>THE김프는 4~5배, 처음이라면 4배부터 운영해 보는 것을 권장합니다.</strong> 효율과 안정성의 균형을 맞출 수 있는 수준이라고 보기 때문입니다. 시장 변동성이 클 때는 배수를 더 낮추는 것도 방법입니다.</p></div></div><div class="it"><span class="n">5-2</span><div><p><strong>가격이 많이 올라 숏 담보가 얇아지면, 두 거래소의 돈 비율을 다시 맞춥니다.</strong> 양쪽을 같은 수량만큼 조금 줄이고, 국내 거래소에서 생긴 원화로 테더를 사서 해외 담보로 보내면 청산가까지의 거리가 다시 벌어집니다. 이렇게 비율을 다시 맞추는 일을 리밸런싱이라고 합니다. 돈을 옮기는 데 드는 수수료와 시간은 <a href="trading-costs">7장 김프매매에 드는 비용</a>에서 자세히 다뤘습니다.</p><figure class="vfig" role="group" aria-label="리밸런싱 전후 두 거래소의 돈 비율과 청산까지의 거리"><div class="v-box">
@@ -1073,7 +1077,7 @@ body.ls-open .lnav{z-index:72}
 <div class="v-res" style="justify-content:space-between;margin-top:6px"><span class="v-mut">해외 담보 800만 원</span><span>청산까지 <b>약 8%</b></span></div></div>
 <div class="v-chips v-vert" style="justify-content:center"><span>국내 코인 1,200만 원어치 팔기<small>해외 숏도 같은 수량 줄임</small></span><i>→</i><span>그 원화로 테더 사기</span><i>→</i><span>해외 담보로 보내기</span></div>
 <div class="v-lvc v-hot"><div class="v-lvh"><b>리밸런싱 뒤</b><span>합계는 그대로 1억 원</span></div>
-<div class="v-mb"><div class="v-mk" style="width:80%">국내 코인 8,000만</div><div class="v-my" style="flex:1">2,000만</div></div>
+<div class="v-mb"><div class="v-mk" style="width:80%">국내 코인 8,000만</div><div class="v-my" style="flex:1"></div></div>
 <div class="v-res" style="justify-content:space-between;margin-top:6px"><span class="v-mut">해외 담보 2,000만 원</span><span>청산까지 <span class="v-pill">다시 약 24%</span></span></div></div>
 </div>
 <div class="v-key"><span><i></i>국내 거래소 코인</span><span><i class="v-ky"></i>해외 숏 담보</span><span>두 거래소 수량이 같으니 헷징은 그대로</span></div>
