@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://lab.thekimp.co.kr/daily-vs-cumulative</loc><priority>0.6</priority></url>
+  <url><loc>https://lab.thekimp.co.kr/data</loc><priority>0.8</priority></url>
+  <url><loc>https://lab.thekimp.co.kr/entry-exit-gap</loc><priority>0.6</priority></url>
+  <url><loc>https://lab.thekimp.co.kr/funding-rate</loc><priority>0.6</priority></url>
+  <url><loc>https://lab.thekimp.co.kr/hedging</loc><priority>0.6</priority></url>
+  <url><loc>https://lab.thekimp.co.kr/</loc><priority>1.0</priority></url>
+  <url><loc>https://lab.thekimp.co.kr/journal</loc><priority>0.8</priority></url>
+  <url><loc>https://lab.thekimp.co.kr/kimp-fx-vs-tether</loc><priority>0.6</priority></url>
+  <url><loc>https://lab.thekimp.co.kr/kimp-on-screen-vs-filled</loc><priority>0.6</priority></url>
+  <url><loc>https://lab.thekimp.co.kr/kimp</loc><priority>0.8</priority></url>
+  <url><loc>https://lab.thekimp.co.kr/leverage-liquidation</loc><priority>0.6</priority></url>
+  <url><loc>https://lab.thekimp.co.kr/philosophy</loc><priority>0.8</priority></url>
+  <url><loc>https://lab.thekimp.co.kr/risks</loc><priority>0.6</priority></url>
+  <url><loc>https://lab.thekimp.co.kr/start-here</loc><priority>0.6</priority></url>
+  <url><loc>https://lab.thekimp.co.kr/strategy</loc><priority>0.8</priority></url>
+  <url><loc>https://lab.thekimp.co.kr/trading-costs</loc><priority>0.6</priority></url>
+  <url><loc>https://lab.thekimp.co.kr/what-is-kimp</loc><priority>0.6</priority></url>
+  <url><loc>https://lab.thekimp.co.kr/what-thekimp-does</loc><priority>0.6</priority></url>
+  <url><loc>https://lab.thekimp.co.kr/when-kimp-moves</loc><priority>0.6</priority></url>
+</urlset>
